@@ -1,0 +1,46 @@
+# Caddy in front of pastego, with HTTPS. Used by deploy/caddy/compose.yml,
+# which passes DOMAIN from .env. For Caddy installed on the host instead,
+# replace {$DOMAIN} with your domain and app:8080 with 127.0.0.1:8080 (and set
+# PORT=127.0.0.1:8080 in .env).
+#
+# Certificates, pick one:
+#
+# - A public name (DNS points here, ports 80 and 443 reachable from the
+#   internet): Let's Encrypt, automatic. Nothing to change.
+#
+# - A name only the internal network knows (paste.corp, paste.intranet…):
+#   uncomment "tls internal" below. Caddy then signs with its own CA, whose
+#   root certificate browsers must trust. Copy it out with
+#     docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt .
+#   and push it to the company's machines (MDM, group policy), or use a
+#   certificate from the company's CA instead:
+#     tls /etc/caddy/paste.crt /etc/caddy/paste.key
+{
+	# Optional: an address for the ACME account.
+	# email you@example.com
+}
+
+{$DOMAIN} {
+	# tls internal
+
+	# Security headers the app does not set itself: those come from the app.
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+
+	# X-Forwarded-For carries only the connecting address, so the app's
+	# TRUST_PROXY=1 reads the real client and ALLOWED_NETWORKS can trust it.
+	reverse_proxy app:8080 {
+		header_up X-Forwarded-For {client_ip}
+	}
+
+	# Uploads are at most MAX_TEXT_SIZE + MAX_FILES × MAX_FILE_SIZE, plus a
+	# little: the app enforces its own limits.
+	request_body {
+		max_size 16MB
+	}
+}
+
+# Plain HTTP goes to HTTPS: the page can't encrypt without it.
+http://{$DOMAIN} {
+	redir https://{host}{uri} 308
+}

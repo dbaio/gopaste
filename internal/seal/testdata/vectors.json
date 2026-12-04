@@ -1,0 +1,37 @@
+{
+  "iterations": 600000,
+  "vectors": [
+    {
+      "name": "no password",
+      "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      "password": "",
+      "access": "JPf7cfdGDVwdGPZhRot0obYznltxdMXhaAqlS4N67bs",
+      "nonce": "yMnKy8zNzs_Q0dLT",
+      "aad": "pastego/v1 manifest",
+      "plaintext": "eyJ2IjoxLCJ0ZXh0IjoiaHVudGVyMiJ9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
+      "blob": "yMnKy8zNzs_Q0dLTndF26NCVNqy0q0Qvk-7pms9uYmHdLtWY7OLNmTERY6i5yQzmRfesVWzkT5Cf9TRmyUr4_z4ObiPeUqyHq7VBMijkMlQr4e6V5DnC0y1lR5KD49_1Bq5ofYwj6KbgsJnuPOMY9075eifg6t_suq6B5Dr5iB8oML7k89pfobgVc6mDdkNcPwG_YkGMvicWSjSlvnPWRfpGepU5UN8rcyJQD3wN6i426YURum4G2JwSkmMtPbAMJggUfV3rENfqZM3Rb9pzrsgOfTyLgYG08aGFUJfO3XnMVhKwT1p_7MwD5qB0uEs8qo_1sGH-b6cMqsVCt6pr-01eHraxu8xjTKpVCkNJ22mVGRkP6SewwxvWMGI"
+    },
+    {
+      "name": "password",
+      "seed": "KCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4_QEFCQ0RFRkc",
+      "password": "correct horse ⚡ açaí",
+      "access": "kVgr1UA3qHc_1GHH9nzyTsb1BhepTKiMrjaRtp3C4IE",
+      "password_proof": "xuxCMhwHjzc0od-jkUlmC_4Ma69mtC0mhZ2X-kVTx9U",
+      "nonce": "ycrLzM3Oz9DR0tPU",
+      "aad": "pastego/v1 manifest",
+      "plaintext": "eyJ2IjoxLCJ0ZXh0IjoiZGI6IHBvc3RncmVzOi8vYXBwOnMzY3IzdEBkYi9hcHAiLCJmaWxlcyI6W3sibmFtZSI6ImlkX2VkMjU1MTkiLCJzaXplIjozfV0sIm1hc2siOnRydWV9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
+      "blob": "ycrLzM3Oz9DR0tPUFhO5c6WhTCL1vowIQ-_5I2O_8skWdgfpZC-QLpfJb_mAOsjcSJCzV1hhXoq4X3bgyM-23d953ZA1jdgBxiqA_UMsCxNQdAE0VK-7bkozl1lb9xXJspSnGQRvHPqa64m12WpSiAQJhYg6AejELtAttmsDX5MDW77FuvCdq7E88Lq9djr9zUi3cGxZbSVltX90LYuBaIqCRcvjRoOYIpfRYtDBcKwh_CceDU6Hrw5xbMEIS9LMh2oZAFwvEeTbzv7wJW5nrSEvV0PvrQAz35OLGzC8YeMDuiHf9aJqFWzPu66XQNK5wEEPRQrM1hojp495Gfq33uAgvadrOUfzJDDeRTd-lT-N6ofW6ug9m92hnNA"
+    },
+    {
+      "name": "decomposed password",
+      "seed": "UFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm8",
+      "password": "correct horse ⚡ açaí",
+      "access": "RDoQv9DaTdYBMxblM6WnSx7_BjEyip72Y8VIQ6rAi2M",
+      "password_proof": "AeESh-pwQOJc7yHb5l-a8Nu0UjbK-NjIloP0InzABf4",
+      "nonce": "ysvMzc7P0NHS09TV",
+      "aad": "pastego/v1 file 0",
+      "plaintext": "AAEC",
+      "blob": "ysvMzc7P0NHS09TVS4cz7YY-RuhBFaYCb7nGbsFxdg"
+    }
+  ]
+}

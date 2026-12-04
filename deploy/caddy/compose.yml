@@ -1,0 +1,41 @@
+# Adds Caddy with HTTPS in front of the app. Put this in .env:
+#
+#   DOMAIN=paste.example.com
+#   COMPOSE_FILE=docker-compose.yml:deploy/caddy/compose.yml
+#
+# and keep running `docker compose up -d`. Caddy gets a certificate from
+# Let's Encrypt, or, for a name only the internal network knows, from its own
+# CA: see deploy/caddy/Caddyfile.
+#
+# Paths below are relative to the project directory, not to this file.
+services:
+  app:
+    ports: !reset [] # reachable only through Caddy
+    environment:
+      PUBLIC_URL: https://${DOMAIN:?set DOMAIN in .env}
+      TRUST_PROXY: "1"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./deploy/caddy:/etc/caddy:ro # a directory, so edits show up on reload
+      - caddy-data:/data # certificates and the internal CA: keep this volume
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  caddy-data:
+  caddy-config:
