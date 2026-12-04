@@ -14,13 +14,13 @@
 
 <script lang="ts">
   import CircleAlert from '@lucide/svelte/icons/circle-alert';
-  import Dices from '@lucide/svelte/icons/dices';
   import Eye from '@lucide/svelte/icons/eye';
   import EyeOff from '@lucide/svelte/icons/eye-off';
   import FileIcon from '@lucide/svelte/icons/file';
   import LoaderCircle from '@lucide/svelte/icons/loader-circle';
   import LockKeyhole from '@lucide/svelte/icons/lock-keyhole';
   import Paperclip from '@lucide/svelte/icons/paperclip';
+  import RotateCw from '@lucide/svelte/icons/rotate-cw';
   import X from '@lucide/svelte/icons/x';
   import { api } from '../lib/api';
   import { MANIFEST_AAD, deriveKeys, encodeManifest, fileAAD, newSeed, seal, toB64url } from '../lib/crypto';
@@ -304,7 +304,7 @@
                 {#if showPassword}<EyeOff />{:else}<Eye />{/if}
               </button>
             {/if}
-            <button type="button" class="btn ghost icon xs" title={t().generatePassword} aria-label={t().generatePassword} onclick={generate}><Dices /></button>
+            <button type="button" class="btn ghost icon xs" title={t().generatePassword} aria-label={t().generatePassword} onclick={generate}><RotateCw /></button>
           </div>
         </div>
       {:else}
