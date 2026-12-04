@@ -280,7 +280,7 @@
                   disabled={phase === 'opening'}
                   {...notALogin}
                 />
-                <button type="button" class="btn ghost icon xs" aria-label={showPassword ? t().hidePassword : t().showPassword} onclick={() => (showPassword = !showPassword)}>
+                <button type="button" class="btn ghost icon xs" data-tip={showPassword ? t().hidePassword : t().showPassword} aria-label={showPassword ? t().hidePassword : t().showPassword} onclick={() => (showPassword = !showPassword)}>
                   {#if showPassword}<EyeOff />{:else}<Eye />{/if}
                 </button>
               </div>
@@ -305,8 +305,8 @@
                     {#if shown}<EyeOff /> {t().hide}{:else}<Eye /> {t().show}{/if}
                   </button>
                 {/if}
-                <button type="button" class="btn ghost icon sm" class:on={app.prefs.wrap} title={t().wrapLines} aria-label={t().wrapLines} aria-pressed={app.prefs.wrap} onclick={toggleWrap}><WrapText /></button>
-                <button type="button" class="btn ghost icon sm" title={t().downloadAsFile} aria-label={t().downloadAsFile} onclick={() => save('secret.txt', content!.text)}><Download /></button>
+                <button type="button" class="btn ghost icon sm" class:on={app.prefs.wrap} data-tip={t().wrapLines} aria-label={t().wrapLines} aria-pressed={app.prefs.wrap} onclick={toggleWrap}><WrapText /></button>
+                <button type="button" class="btn ghost icon sm" data-tip={t().downloadAsFile} aria-label={t().downloadAsFile} onclick={() => save('secret.txt', content!.text)}><Download /></button>
                 <CopyButton text={content.text} label={t().copy} class="btn sm" toast={canDelete ? t().copiedDeleteHint : t().copied} />
               </div>
             </header>

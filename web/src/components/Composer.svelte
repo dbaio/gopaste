@@ -228,7 +228,7 @@
             <FileIcon size={14} />
             <span class="fname" title={f.name}>{f.name}</span>
             <span class="muted">{bytes(f.size)}</span>
-            <button type="button" class="btn ghost icon xs" title={t().removeFile(f.name)} aria-label={t().removeFile(f.name)} onclick={() => files.splice(i, 1)}><X /></button>
+            <button type="button" class="btn ghost icon xs" data-tip={t().removeFile(f.name)} aria-label={t().removeFile(f.name)} onclick={() => files.splice(i, 1)}><X /></button>
           </li>
         {/each}
       </ul>
@@ -300,11 +300,11 @@
           <div class="pw-tools">
             {#if password && showPassword}<CopyButton text={password} title={t().copyPassword} />{/if}
             {#if password}
-              <button type="button" class="btn ghost icon xs" title={showPassword ? t().hidePassword : t().showPassword} aria-label={showPassword ? t().hidePassword : t().showPassword} onclick={() => (showPassword = !showPassword)}>
+              <button type="button" class="btn ghost icon xs" data-tip={showPassword ? t().hidePassword : t().showPassword} aria-label={showPassword ? t().hidePassword : t().showPassword} onclick={() => (showPassword = !showPassword)}>
                 {#if showPassword}<EyeOff />{:else}<Eye />{/if}
               </button>
             {/if}
-            <button type="button" class="btn ghost icon xs" title={t().generatePassword} aria-label={t().generatePassword} onclick={generate}><RotateCw /></button>
+            <button type="button" class="btn ghost icon xs" data-tip={t().generatePassword} aria-label={t().generatePassword} onclick={generate}><RotateCw /></button>
           </div>
         </div>
       {:else}

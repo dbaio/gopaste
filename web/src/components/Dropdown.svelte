@@ -52,7 +52,7 @@
   }
 </script>
 
-<button bind:this={trigger} id={triggerId} type="button" class={cls} {title} aria-label={title} popovertarget={id} aria-expanded={open}>
+<button bind:this={trigger} id={triggerId} type="button" class={cls} data-tip={open ? undefined : title} aria-label={title} popovertarget={id} aria-expanded={open}>
   {@render button()}
 </button>
 <div bind:this={pop} {id} popover="auto" class="menu" role="presentation" style:--menu-w={width ? `${width}px` : undefined} {onbeforetoggle} {onclick}>

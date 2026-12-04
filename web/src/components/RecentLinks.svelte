@@ -151,9 +151,9 @@
               <CopyButton text={r.link} title={t().copyLink} class="btn ghost icon sm" toast={t().linkCopied} />
             {/if}
             {#if live}
-              <button type="button" class="btn ghost icon sm danger" class:confirm={confirming === r.id} title={confirming === r.id ? t().clickAgainToDelete : t().deleteNow} aria-label={t().deleteNow} onclick={() => destroy(r)}><Trash2 /></button>
+              <button type="button" class="btn ghost icon sm danger" class:confirm={confirming === r.id} data-tip={confirming === r.id ? t().clickAgainToDelete : t().deleteNow} aria-label={t().deleteNow} onclick={() => destroy(r)}><Trash2 /></button>
             {:else}
-              <button type="button" class="btn ghost icon sm" title={t().removeFromList} aria-label={t().removeFromList} onclick={() => app.forget(r.id)}><X /></button>
+              <button type="button" class="btn ghost icon sm" data-tip={t().removeFromList} aria-label={t().removeFromList} onclick={() => app.forget(r.id)}><X /></button>
             {/if}
           </div>
           {#if open === r.id}

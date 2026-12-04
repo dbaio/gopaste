@@ -25,7 +25,7 @@
     <div class="toast {toast.kind}" animate:flip={{ duration: 180 }} in:fly={{ y: 16, duration: 200 }} out:fly={{ y: 8, duration: 150 }}>
       {#if toast.kind === 'success'}<CircleCheck size={16} />{:else if toast.kind === 'error'}<CircleAlert size={16} />{:else}<Info size={16} />{/if}
       <span>{toast.message}</span>
-      <button type="button" class="btn ghost icon xs" aria-label={t().dismiss} onclick={() => app.dismiss(toast.id)}><X /></button>
+      <button type="button" class="btn ghost icon xs" data-tip={t().dismiss} aria-label={t().dismiss} onclick={() => app.dismiss(toast.id)}><X /></button>
     </div>
   {/each}
 </div>
