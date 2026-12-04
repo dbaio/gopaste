@@ -141,8 +141,8 @@ func Load() (Config, error) {
 }
 
 // DefaultDownloadURL is where the CI publishes the command line: the latest
-// GitHub release, whose archives are named pastego_<os>_<arch>.tar.gz (.zip
-// for Windows).
+// GitHub release, whose archives are named pastego_<os>_<arch>.tar.gz
+// (.goreleaser.yaml).
 const DefaultDownloadURL = "https://github.com/dbaio/pastego/releases/latest/download"
 
 func env(key, def string) string {

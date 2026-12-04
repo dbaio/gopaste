@@ -203,7 +203,7 @@ overrides in a `.env` file next to `docker-compose.yml` (see [`.env.example`](.e
 | `PORT` | `8080` | Host port (Compose only); `127.0.0.1:8080` to accept local connections only. |
 | `PUBLIC_URL` | browser origin | Base URL of links, e.g. `https://paste.example.com`. |
 | `APP_NAME` | `pastego` | Name shown in the pages, their titles and link previews in chat apps (e.g. `Send`). The command line, image and protocol keep the name pastego. |
-| `DOWNLOAD_URL` | GitHub's latest release | Where the `/cli` page tells people to download the command line from: a folder holding `pastego_<os>_<arch>.tar.gz` (`.zip` for Windows), e.g. an internal mirror. `off` leaves only `go install`. |
+| `DOWNLOAD_URL` | GitHub's latest release | Where the `/cli` page tells people to download the command line from: a folder holding `pastego_<os>_<arch>.tar.gz`, e.g. an internal mirror. `off` leaves only `go install`. |
 | `MAX_TTL` | `7d` | The longest a link may work (`30m`, `12h`, `7d`…). |
 | `MAX_VIEWS` | `100` | The most views a sender may allow. |
 | `DEFAULT_TTL` | `1h` | The expiry a new secret starts with, up to `MAX_TTL`. |
@@ -283,9 +283,10 @@ The binary is also a client, with the same encryption as the browser. Every
 server explains how to install and use it at `/cli` (linked from the menu
 and the footer), with its own address in the commands.
 
-Each tag `v*` publishes a GitHub release with the binary for macOS, Linux and
-Windows, on amd64 and arm64, and a `checksums.txt`. The archives have no
-version in their names, so the newest is always one URL away:
+Each tag `v*` publishes a GitHub release, built by
+[GoReleaser](https://goreleaser.com) (`.goreleaser.yaml`): the binary for
+macOS and Linux, on amd64 and arm64, and a `checksums.txt`. The archives have
+no version in their names, so the newest is always one URL away:
 
 ```sh
 os=$(uname -s | tr '[:upper:]' '[:lower:]')

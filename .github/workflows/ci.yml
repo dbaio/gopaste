@@ -33,6 +33,12 @@ jobs:
       - name: Browser crypto matches Go
         working-directory: web
         run: npm test
+      - name: Release configuration
+        uses: goreleaser/goreleaser-action@v7
+        with:
+          distribution: goreleaser
+          version: "~> v2"
+          args: check
 
   # Builds the image for amd64 and arm64 on every change, and publishes it to
   # GitHub Container Registry once the tests pass:
@@ -81,10 +87,11 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  # On a tag v1.2.3, publishes the binary (server and command line in one)
-  # for macOS, Linux and Windows as a GitHub release. The archives carry no
-  # version in their names, so releases/latest/download/pastego_<os>_<arch>
-  # always gets the newest: the app's /cli page relies on it (DOWNLOAD_URL).
+  # On a tag v1.2.3, GoReleaser (.goreleaser.yaml) publishes the binary
+  # (server and command line in one) for macOS and Linux as a GitHub release.
+  # The archives carry no version in their names, so
+  # releases/latest/download/pastego_<os>_<arch>.tar.gz always gets the
+  # newest: the app's /cli page relies on it (DOWNLOAD_URL).
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
@@ -93,6 +100,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release notes start from the previous tag
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -101,31 +110,10 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - name: Web UI
-        working-directory: web
-        run: |
-          npm ci
-          npm run build
-      - name: Build
-        run: |
-          version="${GITHUB_REF_NAME#v}"
-          mkdir -p release
-          for target in darwin/amd64 darwin/arm64 linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
-            os="${target%/*}" arch="${target#*/}"
-            exe=pastego
-            [ "$os" = windows ] && exe=pastego.exe
-            dir="$(mktemp -d)"
-            GOOS="$os" GOARCH="$arch" CGO_ENABLED=0 go build -trimpath \
-              -ldflags="-s -w -X main.version=$version" -o "$dir/$exe" ./cmd/pastego
-            cp LICENSE README.md "$dir/"
-            if [ "$os" = windows ]; then
-              (cd "$dir" && zip -q "$GITHUB_WORKSPACE/release/pastego_${os}_${arch}.zip" "$exe" LICENSE README.md)
-            else
-              tar -czf "release/pastego_${os}_${arch}.tar.gz" -C "$dir" "$exe" LICENSE README.md
-            fi
-          done
-          (cd release && sha256sum -- * > checksums.txt && cat checksums.txt)
-      - name: Publish
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          distribution: goreleaser
+          version: "~> v2"
+          args: release --clean
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" release/* --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

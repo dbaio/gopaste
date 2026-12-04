@@ -10,7 +10,7 @@
   import { lang, t } from './lib/i18n.svelte';
   import { app } from './lib/state.svelte';
 
-  type Platform = 'unix' | 'windows' | 'go';
+  type Platform = 'unix' | 'go';
 
   onMount(() => {
     void app.loadConfig();
@@ -20,7 +20,7 @@
   const pt = $derived(lang() === 'pt');
   const base = $derived(app.base);
   const dl = $derived(c.download_url);
-  let platform = $state<Platform>(typeof navigator !== 'undefined' && /Windows/.test(navigator.userAgent) ? 'windows' : 'unix');
+  let platform = $state<Platform>('unix');
 
   $effect(() => {
     document.title = `${t().fromTerminal} · ${c.app_name}`;
@@ -38,31 +38,12 @@
         'sudo mv pastego /usr/local/bin/',
         'pastego version',
       ].join('\n'),
-      windows: [
-        p ? '# No PowerShell' : '# In PowerShell',
-        '$arch = $env:PROCESSOR_ARCHITECTURE.ToLower()',
-        '$dir = "$env:LOCALAPPDATA\\pastego"',
-        `Invoke-WebRequest "${dl}/pastego_windows_$arch.zip" -OutFile pastego.zip`,
-        'Expand-Archive pastego.zip -DestinationPath $dir -Force',
-        "$path = [Environment]::GetEnvironmentVariable('Path', 'User')",
-        "[Environment]::SetEnvironmentVariable('Path', \"$path;$dir\", 'User')",
-        p ? '# Abra um terminal novo e confira:' : '# Open a new terminal, then:',
-        'pastego version',
-      ].join('\n'),
       go: ['go install github.com/dbaio/pastego/cmd/pastego@latest', 'pastego version'].join('\n'),
-      env:
-        platform === 'windows'
-          ? [
-              p ? '# Nesta sessão' : '# In this session',
-              `$env:PASTEGO_URL = "${base}"`,
-              p ? '# E de vez, para o seu usuário' : '# And for good, for your user',
-              `[Environment]::SetEnvironmentVariable('PASTEGO_URL', '${base}', 'User')`,
-            ].join('\n')
-          : [
-              `export PASTEGO_URL=${base}`,
-              p ? '# De vez: no fim do ~/.zshrc ou ~/.bashrc, conforme o seu shell' : '# For good: at the end of ~/.zshrc or ~/.bashrc, for your shell',
-              `echo 'export PASTEGO_URL=${base}' >> ~/."$(basename "$SHELL")"rc`,
-            ].join('\n'),
+      env: [
+        `export PASTEGO_URL=${base}`,
+        p ? '# De vez: no fim do ~/.zshrc ou ~/.bashrc, conforme o seu shell' : '# For good: at the end of ~/.zshrc or ~/.bashrc, for your shell',
+        `echo 'export PASTEGO_URL=${base}' >> ~/."$(basename "$SHELL")"rc`,
+      ].join('\n'),
       send: [
         p ? '# Um texto: o link sai na tela' : '# Some text: the link comes out',
         "echo 'hunter2' | pastego send",
@@ -101,15 +82,11 @@
     };
   });
 
-  const platforms = $derived([
-    ...(dl
-      ? [
-          { v: 'unix', label: 'macOS · Linux' },
-          { v: 'windows', label: 'Windows' },
-        ]
-      : []),
+  // Without DOWNLOAD_URL, only go install.
+  const platforms = $derived<{ v: Platform; label: string }[]>([
+    ...(dl ? [{ v: 'unix' as const, label: 'macOS · Linux' }] : []),
     { v: 'go', label: 'Go' },
-  ] as { v: Platform; label: string }[]);
+  ]);
   const shown = $derived(dl || platform === 'go' ? platform : 'go');
 </script>
 
@@ -151,8 +128,6 @@
             <code>xattr -d com.apple.quarantine pastego</code>.
           {/if}
         </p>
-      {:else if shown === 'windows'}
-        <CodeBlock code={code.windows} label="PowerShell" />
       {:else}
         <CodeBlock code={code.go} />
         <p class="hint">{pt ? 'Precisa do Go 1.26 ou mais novo.' : 'Takes Go 1.26 or newer.'}</p>
@@ -169,7 +144,7 @@
 
     <section>
       <h2><span class="step">2</span> {pt ? 'Aponte para este servidor' : 'Point it at this server'}</h2>
-      <CodeBlock code={code.env} label={platform === 'windows' ? 'PowerShell' : undefined} />
+      <CodeBlock code={code.env} />
       <p class="hint">
         {pt ? 'Ou passe' : 'Or pass'} <code>-url {base}</code> {pt ? 'em cada comando.' : 'to each command.'}
       </p>

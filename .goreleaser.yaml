@@ -1,0 +1,47 @@
+# GoReleaser (https://goreleaser.com). On a tag v1.2.3, CI (.github/workflows/ci.yml)
+# builds the binary, server and command line in one with the web UI
+# embedded, for macOS and Linux, and publishes it as a GitHub release.
+#
+# Try it without publishing anything: goreleaser release --snapshot --clean
+# (the archives land in dist/).
+version: 2
+
+project_name: pastego
+
+before:
+  hooks:
+    # The web UI, embedded in the binary from web/dist.
+    - npm --prefix web ci
+    - npm --prefix web run build
+
+builds:
+  - id: pastego
+    main: ./cmd/pastego
+    binary: pastego
+    env:
+      - CGO_ENABLED=0
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  # No version in the names, so releases/latest/download/pastego_<os>_<arch>.tar.gz
+  # always gets the newest: the app's /cli page relies on it (DOWNLOAD_URL).
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github-native
+
+release:
+  name_template: "{{ .Tag }}"
