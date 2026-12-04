@@ -30,7 +30,7 @@
   }
 </script>
 
-<button type="button" class={cls} class:copied={done} title={title ?? (label ? undefined : t().copy)} aria-label={label ?? title ?? t().copy} onclick={copy}>
+<button type="button" class={cls} class:copied={done} data-tip={title ?? (label ? undefined : t().copy)} aria-label={label ?? title ?? t().copy} onclick={copy}>
   {#if done}<Check />{:else}<Copy />{/if}
   {#if label}<span>{done ? t().copied : label}</span>{/if}
 </button>
