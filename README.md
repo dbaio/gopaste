@@ -20,6 +20,10 @@
   <a href="#quick-start">Self-host</a>
 </p>
 
+<p align="center">
+  <img src="docs/screenshot.png" alt="gopaste's form for sharing a secret: a text box, attachments, expiry, views, password and description" width="800">
+</p>
+
 Paste a secret, pick how long it lives and how many times it can be opened,
 and send the link. The text and files are encrypted in the browser before
 they leave it; the key travels inside the link, after the `#`, which browsers
