@@ -14,28 +14,28 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/dbaio/pastego/internal/client"
-	"github.com/dbaio/pastego/internal/config"
+	"github.com/dbaio/gopaste/internal/client"
+	"github.com/dbaio/gopaste/internal/config"
 )
 
 const cliMaxInput = 64 << 20 // what send reads from stdin or a file; the server has its own limits
 
-// send: pastego send [-url URL] [-expires 1h] [-views 1] [-password P] [-mask=false] [file…]
+// send: gopaste send [-url URL] [-expires 1h] [-views 1] [-password P] [-mask=false] [file…]
 func send(args []string) int {
-	fs := flag.NewFlagSet("pastego send", flag.ContinueOnError)
-	url := fs.String("url", os.Getenv("PASTEGO_URL"), "the server, e.g. https://paste.example.com (default $PASTEGO_URL)")
+	fs := flag.NewFlagSet("gopaste send", flag.ContinueOnError)
+	url := fs.String("url", os.Getenv("GOPASTE_URL"), "the server, e.g. https://paste.example.com (default $GOPASTE_URL)")
 	expires := fs.String("expires", "", "how long the link works: 5m, 1h, 8h, 1d, 7d… (default: the server's, DEFAULT_TTL)")
 	views := fs.Int("views", 0, "how many times the secret can be opened (default: the server's, DEFAULT_VIEWS)")
-	password := fs.String("password", "", "also require this password (default $PASTEGO_PASSWORD)")
+	password := fs.String("password", "", "also require this password (default $GOPASTE_PASSWORD)")
 	mask := fs.Bool("mask", false, "hide the text until the recipient clicks Show, or -mask=false to show it at once\n(default: the server's, DEFAULT_HIDE_TEXT)")
 	fs.Usage = func() {
-		fmt.Fprint(fs.Output(), `Usage: pastego send [flags] [file…]
+		fmt.Fprint(fs.Output(), `Usage: gopaste send [flags] [file…]
 
 Shares what comes in on stdin and/or the files named, and prints the link.
 Flags go before the files.
 
-  echo 's3cr3t' | pastego send -views 1 -expires 1h
-  pastego send -expires 1d id_ed25519.pub notes.txt
+  echo 's3cr3t' | gopaste send -views 1 -expires 1h
+  gopaste send -expires 1d id_ed25519.pub notes.txt
 
 `)
 		fs.PrintDefaults()
@@ -44,30 +44,30 @@ Flags go before the files.
 		return 2
 	}
 	if *url == "" {
-		fmt.Fprintln(os.Stderr, "pastego: set the server with -url or PASTEGO_URL")
+		fmt.Fprintln(os.Stderr, "gopaste: set the server with -url or GOPASTE_URL")
 		return 2
 	}
 	var ttl time.Duration
 	if *expires != "" {
 		var err error
 		if ttl, err = config.ParseDuration(*expires); err != nil {
-			fmt.Fprintln(os.Stderr, "pastego: -expires:", err)
+			fmt.Fprintln(os.Stderr, "gopaste: -expires:", err)
 			return 2
 		}
 	}
 	if *views < 0 {
-		fmt.Fprintln(os.Stderr, "pastego: -views must be at least 1")
+		fmt.Fprintln(os.Stderr, "gopaste: -views must be at least 1")
 		return 2
 	}
 
 	opts := client.SendOptions{Expires: ttl, Views: *views, Password: *password, Mask: *mask}
 	if opts.Password == "" {
-		opts.Password = os.Getenv("PASTEGO_PASSWORD")
+		opts.Password = os.Getenv("GOPASTE_PASSWORD")
 	}
 	if fi, err := os.Stdin.Stat(); err == nil && fi.Mode()&os.ModeCharDevice == 0 {
 		b, err := io.ReadAll(io.LimitReader(os.Stdin, cliMaxInput))
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "pastego:", err)
+			fmt.Fprintln(os.Stderr, "gopaste:", err)
 			return 1
 		}
 		opts.Text = string(b)
@@ -75,33 +75,33 @@ Flags go before the files.
 	for _, path := range fs.Args() {
 		b, err := readFile(path)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "pastego:", err)
+			fmt.Fprintln(os.Stderr, "gopaste:", err)
 			return 1
 		}
 		opts.Files = append(opts.Files, client.File{Name: filepath.Base(path), Type: mime.TypeByExtension(filepath.Ext(path)), Data: b})
 	}
 	if strings.TrimSpace(opts.Text) == "" && len(opts.Files) == 0 {
-		fmt.Fprintln(os.Stderr, "pastego: nothing to send: pipe text in, or name files")
+		fmt.Fprintln(os.Stderr, "gopaste: nothing to send: pipe text in, or name files")
 		return 2
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	c := &client.Client{Base: *url, UserAgent: "pastego-cli/" + version}
+	c := &client.Client{Base: *url, UserAgent: "gopaste-cli/" + version}
 	// The expiry and views left out are the server's to pick. Hiding the text
 	// is this end's (it is inside the encrypted manifest), so it asks the
 	// server what its form would do.
 	if !flagSet(fs, "mask") {
 		d, err := c.Defaults(ctx)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "pastego:", explain(err))
+			fmt.Fprintln(os.Stderr, "gopaste:", explain(err))
 			return 1
 		}
 		opts.Mask = d.HideText
 	}
 	sent, err := c.Send(ctx, opts)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "pastego:", err)
+		fmt.Fprintln(os.Stderr, "gopaste:", err)
 		return 1
 	}
 	fmt.Println(sent.Link)
@@ -113,7 +113,7 @@ Flags go before the files.
 	if sent.Password {
 		pw = ", password protected: send the password some other way"
 	}
-	fmt.Fprintf(os.Stderr, "Expires %s (in %s), %s%s.\nTo destroy it before then: pastego delete %s %s\n",
+	fmt.Fprintf(os.Stderr, "Expires %s (in %s), %s%s.\nTo destroy it before then: gopaste delete %s %s\n",
 		sent.ExpiresAt.Local().Format("Jan 2 15:04"), time.Until(sent.ExpiresAt).Round(time.Minute), opens, pw,
 		strings.TrimSuffix(c.Base, "/")+"/s/"+sent.ID, sent.ManageKey)
 	return 0
@@ -135,19 +135,19 @@ func readFile(path string) ([]byte, error) {
 	return b, nil
 }
 
-// open: pastego open [-o dir] [-password P] [-delete] <link>
+// open: gopaste open [-o dir] [-password P] [-delete] <link>
 func open(args []string) int {
-	fs := flag.NewFlagSet("pastego open", flag.ContinueOnError)
+	fs := flag.NewFlagSet("gopaste open", flag.ContinueOnError)
 	dir := fs.String("o", ".", "the directory attached files are saved in")
-	password := fs.String("password", "", "the secret's password, if it has one (default $PASTEGO_PASSWORD)")
+	password := fs.String("password", "", "the secret's password, if it has one (default $GOPASTE_PASSWORD)")
 	burn := fs.Bool("delete", false, "then delete the secret, if views are left, so nobody else can open it")
 	fs.Usage = func() {
-		fmt.Fprint(fs.Output(), `Usage: pastego open [flags] <link>
+		fmt.Fprint(fs.Output(), `Usage: gopaste open [flags] <link>
 
 Uses up one view of the secret: prints its text and saves its files. Quote
 the link: shells treat # as the start of a comment.
 
-  pastego open 'https://paste.example.com/s/…#…'
+  gopaste open 'https://paste.example.com/s/…#…'
 
 `)
 		fs.PrintDefaults()
@@ -161,14 +161,14 @@ the link: shells treat # as the start of a comment.
 	}
 	pw := *password
 	if pw == "" {
-		pw = os.Getenv("PASTEGO_PASSWORD")
+		pw = os.Getenv("GOPASTE_PASSWORD")
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 	r, err := client.Open(ctx, nil, fs.Arg(0), pw)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "pastego:", explain(err))
+		fmt.Fprintln(os.Stderr, "gopaste:", explain(err))
 		return 1
 	}
 	if r.Manifest.Text != "" {
@@ -181,7 +181,7 @@ the link: shells treat # as the start of a comment.
 	for i, f := range r.Manifest.Files {
 		path, err := save(*dir, safeName(f.Name, i), r.Files[i])
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "pastego:", err)
+			fmt.Fprintln(os.Stderr, "gopaste:", err)
 			failed = true
 			continue
 		}
@@ -192,12 +192,12 @@ the link: shells treat # as the start of a comment.
 		fmt.Fprintln(os.Stderr, "That was the last view: the secret is now destroyed.")
 	case *burn:
 		if err := client.Burn(ctx, nil, fs.Arg(0), pw); err != nil {
-			fmt.Fprintln(os.Stderr, "pastego: could not delete it:", explain(err))
+			fmt.Fprintln(os.Stderr, "gopaste: could not delete it:", explain(err))
 			return 1
 		}
 		fmt.Fprintln(os.Stderr, "Deleted: nobody else can open it.")
 	default:
-		fmt.Fprintf(os.Stderr, "%d of %d views used; to delete it now: pastego delete '<link>'\n", r.Views, r.MaxViews)
+		fmt.Fprintf(os.Stderr, "%d of %d views used; to delete it now: gopaste delete '<link>'\n", r.Views, r.MaxViews)
 	}
 	if failed {
 		return 1
@@ -213,7 +213,7 @@ func explain(err error) string {
 	}
 	switch {
 	case api.PasswordRequired:
-		return "this secret needs a password: pass -password or set PASTEGO_PASSWORD"
+		return "this secret needs a password: pass -password or set GOPASTE_PASSWORD"
 	case api.AttemptsLeft != nil:
 		return fmt.Sprintf("wrong password (%d more tries before the secret is destroyed)", *api.AttemptsLeft)
 	case api.Status == 404:
@@ -265,16 +265,16 @@ func save(dir, name string, data []byte) (string, error) {
 	return "", fmt.Errorf("could not find a free name for %s in %s", name, dir)
 }
 
-// del: pastego delete <link> <manage-key> | pastego delete [-password P] <link>
+// del: gopaste delete <link> <manage-key> | gopaste delete [-password P] <link>
 func del(args []string) int {
-	fs := flag.NewFlagSet("pastego delete", flag.ContinueOnError)
-	password := fs.String("password", "", "as a recipient: the secret's password, if it has one (default $PASTEGO_PASSWORD)")
+	fs := flag.NewFlagSet("gopaste delete", flag.ContinueOnError)
+	password := fs.String("password", "", "as a recipient: the secret's password, if it has one (default $GOPASTE_PASSWORD)")
 	fs.Usage = func() {
-		fmt.Fprint(fs.Output(), `Usage: pastego delete <link> <manage-key>
-       pastego delete [-password P] '<link>'
+		fmt.Fprint(fs.Output(), `Usage: gopaste delete <link> <manage-key>
+       gopaste delete [-password P] '<link>'
 
 Destroys a secret before it is used up or expires. Its creator gives the key
-"pastego send" printed when it created it; a recipient gives the whole link,
+"gopaste send" printed when it created it; a recipient gives the whole link,
 key included, and the password if it has one.
 
 `)
@@ -295,12 +295,12 @@ key included, and the password if it has one.
 	} else {
 		pw := *password
 		if pw == "" {
-			pw = os.Getenv("PASTEGO_PASSWORD")
+			pw = os.Getenv("GOPASTE_PASSWORD")
 		}
 		err = client.Burn(ctx, nil, fs.Arg(0), pw)
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "pastego:", explain(err))
+		fmt.Fprintln(os.Stderr, "gopaste:", explain(err))
 		return 1
 	}
 	fmt.Fprintln(os.Stderr, "Deleted.")

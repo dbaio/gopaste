@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dbaio/pastego/internal/config"
-	"github.com/dbaio/pastego/internal/store"
+	"github.com/dbaio/gopaste/internal/config"
+	"github.com/dbaio/gopaste/internal/store"
 )
 
 type Server struct {

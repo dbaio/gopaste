@@ -3,9 +3,11 @@
   // from this server's own settings (/api/config).
   import ShieldCheck from '@lucide/svelte/icons/shield-check';
   import { onMount } from 'svelte';
+  import OpenSource from './components/OpenSource.svelte';
   import TopBar from './components/TopBar.svelte';
   import { bytes, duration } from './lib/format';
   import { lang, t } from './lib/i18n.svelte';
+  import { REPO_URL } from './lib/project';
   import { app } from './lib/state.svelte';
 
   onMount(() => {
@@ -21,9 +23,9 @@
 
 {#snippet scheme()}
   <pre class="code">pw     = PBKDF2-HMAC-SHA256(password, salt = seed, 600 000 rounds)
-key    = HKDF-SHA256(seed ‖ pw, "pastego/v1 encryption")   AES-256-GCM
-access = HKDF-SHA256(seed, "pastego/v1 access")
-proof  = HKDF-SHA256(pw, "pastego/v1 password")</pre>
+key    = HKDF-SHA256(seed ‖ pw, "gopaste/v1 encryption")   AES-256-GCM
+access = HKDF-SHA256(seed, "gopaste/v1 access")
+proof  = HKDF-SHA256(pw, "gopaste/v1 password")</pre>
 {/snippet}
 
 <div class="page">
@@ -131,8 +133,8 @@ proof  = HKDF-SHA256(pw, "pastego/v1 password")</pre>
           <li>Mandar a senha na mesma mensagem que o link é prático, mas aí quem ler a mensagem leva as duas coisas.</li>
           <li>Depois de revelado, o segredo está na tela de quem recebeu e onde quer que ele seja copiado.</li>
           <li>
-            A criptografia só é tão confiável quanto o código que o servidor manda ao navegador. Esse código é aberto, e é o mesmo para todo
-            mundo.
+            A criptografia só é tão confiável quanto o código que o servidor manda ao navegador. Esse código é
+            <a href={REPO_URL} target="_blank" rel="noopener">aberto</a>, e é o mesmo para todo mundo.
           </li>
         </ul>
       </section>
@@ -234,12 +236,13 @@ proof  = HKDF-SHA256(pw, "pastego/v1 password")</pre>
           <li>Sending the password in the same message as the link is convenient, but then whoever reads the message has both.</li>
           <li>Once revealed, the secret is on the recipient's screen and in what they copy it to.</li>
           <li>
-            The encryption is only as trustworthy as the code the server sends to the browser. That code is open source, and is the same for
-            everyone.
+            The encryption is only as trustworthy as the code the server sends to the browser. That code is
+            <a href={REPO_URL} target="_blank" rel="noopener">open source</a>, and is the same for everyone.
           </li>
         </ul>
       </section>
     {/if}
+    <OpenSource />
   </main>
 </div>
 

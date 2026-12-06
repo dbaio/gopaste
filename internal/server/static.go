@@ -20,7 +20,7 @@ const uiCSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-i
 	"img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; " +
 	"object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
-const notBuilt = `<!doctype html><meta charset="utf-8"><title>pastego</title>
+const notBuilt = `<!doctype html><meta charset="utf-8"><title>gopaste</title>
 <body style="font:16px system-ui;padding:3rem;max-width:40rem;margin:auto">
 <h1>UI not built</h1><p>The web interface was not embedded in this binary.
 Run <code>make build</code> (or <code>docker compose up --build</code>).</p>`

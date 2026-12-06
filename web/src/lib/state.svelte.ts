@@ -17,8 +17,8 @@ export interface Toast {
   kind: 'info' | 'success' | 'error';
 }
 
-const PREFS = 'pastego:prefs';
-const RECENT = 'pastego:recent';
+const PREFS = 'gopaste:prefs';
+const RECENT = 'gopaste:recent';
 const RECENT_MAX = 30;
 const RECENT_KEEP = 86_400_000; // an expired link stays listed a day longer
 
@@ -42,7 +42,7 @@ function applyTheme(theme: Prefs['theme']) {
 
 class Store {
   config = $state<AppConfig>({
-    app_name: 'pastego',
+    app_name: 'gopaste',
     version: '',
     public_url: '',
     download_url: '',

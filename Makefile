@@ -16,8 +16,8 @@ logs:          ## Follow the app logs
 web:           ## Build the web UI into web/dist
 	cd web && npm ci && npm run build
 
-build: web     ## Build bin/pastego with the UI embedded
-	CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=$(VERSION)" -o bin/pastego ./cmd/pastego
+build: web     ## Build bin/gopaste with the UI embedded
+	CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.version=$(VERSION)" -o bin/gopaste ./cmd/gopaste
 
 test:          ## Go tests (race detector), Svelte type check, browser crypto vs Go
 	go test -race ./...
@@ -28,7 +28,7 @@ dev-redis:     ## Redis on :6379
 	docker run --rm -p 6379:6379 redis:8-alpine
 
 dev-server:    ## Go API on :8080
-	go run ./cmd/pastego
+	go run ./cmd/gopaste
 
 dev-web:       ## Vite dev server with hot reload on :5173 (proxies the API to :8080)
 	cd web && npm install && npm run dev

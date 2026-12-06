@@ -12,8 +12,8 @@ export const SEED_SIZE = 32;
 export const ITERATIONS = 600_000;
 export const NONCE_SIZE = 12;
 export const OVERHEAD = NONCE_SIZE + 16;
-export const MANIFEST_AAD = 'pastego/v1 manifest';
-export const fileAAD = (i: number): string => `pastego/v1 file ${i}`;
+export const MANIFEST_AAD = 'gopaste/v1 manifest';
+export const fileAAD = (i: number): string => `gopaste/v1 file ${i}`;
 const PADDING = 256;
 
 const utf8 = new TextEncoder();
@@ -64,7 +64,7 @@ async function pbkdf2(password: string, salt: Bytes): Promise<Bytes> {
 }
 
 /** The access key alone: cheap, for looking a secret up before opening it. */
-export const accessKey = (seed: Bytes): Promise<Bytes> => hkdf(seed, 'pastego/v1 access');
+export const accessKey = (seed: Bytes): Promise<Bytes> => hkdf(seed, 'gopaste/v1 access');
 
 /** All the keys of a seed and a password ("" for none). The password costs 600 000 PBKDF2 rounds. */
 export async function deriveKeys(seed: Bytes, password = ''): Promise<Keys> {
@@ -77,9 +77,9 @@ export async function deriveKeys(seed: Bytes, password = ''): Promise<Keys> {
     ikm = new Uint8Array(seed.length + pw.length);
     ikm.set(seed);
     ikm.set(pw, seed.length);
-    proof = await hkdf(pw, 'pastego/v1 password');
+    proof = await hkdf(pw, 'gopaste/v1 password');
   }
-  const raw = await hkdf(ikm, 'pastego/v1 encryption');
+  const raw = await hkdf(ikm, 'gopaste/v1 encryption');
   const key = await subtle().importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
   return { access, password: proof, key };
 }

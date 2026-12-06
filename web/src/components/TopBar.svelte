@@ -2,7 +2,9 @@
   import LockKeyhole from '@lucide/svelte/icons/lock-keyhole';
   import Plus from '@lucide/svelte/icons/plus';
   import { t } from '../lib/i18n.svelte';
+  import { REPO_URL } from '../lib/project';
   import { app } from '../lib/state.svelte';
+  import GitHubMark from './GitHubMark.svelte';
   import PrefsMenu from './PrefsMenu.svelte';
 
   interface Props {
@@ -21,6 +23,9 @@
     {#if newButton && app.config.can_create}
       <a class="btn sm" href="/"><Plus /> <span class="label">{t().newSecret}</span></a>
     {/if}
+    <a class="btn ghost sm gh" href={REPO_URL} target="_blank" rel="noopener" data-tip={t().onGitHub} aria-label={t().onGitHub}>
+      <GitHubMark /> <span class="label">GitHub</span>
+    </a>
     <PrefsMenu />
   </div>
 </header>

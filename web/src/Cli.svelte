@@ -4,6 +4,7 @@
   import SquareTerminal from '@lucide/svelte/icons/square-terminal';
   import { onMount } from 'svelte';
   import CodeBlock from './components/CodeBlock.svelte';
+  import OpenSource from './components/OpenSource.svelte';
   import Toasts from './components/Toasts.svelte';
   import TopBar from './components/TopBar.svelte';
   import { duration } from './lib/format';
@@ -34,50 +35,50 @@
         p ? '# Baixa a versão para o seu sistema e processador' : '# Downloads the build for your system and processor',
         "os=$(uname -s | tr '[:upper:]' '[:lower:]')",
         "arch=$(uname -m | sed -e 's/x86_64/amd64/' -e 's/aarch64/arm64/')",
-        `curl -fsSL "${dl}/pastego_\${os}_\${arch}.tar.gz" | tar -xzf - pastego`,
-        'sudo mv pastego /usr/local/bin/',
-        'pastego version',
+        `curl -fsSL "${dl}/gopaste_\${os}_\${arch}.tar.gz" | tar -xzf - gopaste`,
+        'sudo mv gopaste /usr/local/bin/',
+        'gopaste version',
       ].join('\n'),
-      go: ['go install github.com/dbaio/pastego/cmd/pastego@latest', 'pastego version'].join('\n'),
+      go: ['go install github.com/dbaio/gopaste/cmd/gopaste@latest', 'gopaste version'].join('\n'),
       env: [
-        `export PASTEGO_URL=${base}`,
+        `export GOPASTE_URL=${base}`,
         p ? '# De vez: no fim do ~/.zshrc ou ~/.bashrc, conforme o seu shell' : '# For good: at the end of ~/.zshrc or ~/.bashrc, for your shell',
-        `echo 'export PASTEGO_URL=${base}' >> ~/."$(basename "$SHELL")"rc`,
+        `echo 'export GOPASTE_URL=${base}' >> ~/."$(basename "$SHELL")"rc`,
       ].join('\n'),
       send: [
         p ? '# Um texto: o link sai na tela' : '# Some text: the link comes out',
-        "echo 'hunter2' | pastego send",
+        "echo 'hunter2' | gopaste send",
         p ? '# Arquivos (as opções vêm antes dos arquivos)' : '# Files (flags go before the files)',
-        'pastego send -expires 8h -views 3 .env id_ed25519',
+        'gopaste send -expires 8h -views 3 .env id_ed25519',
         p ? '# O que estiver na área de transferência, e o link volta para ela (macOS)' : '# Whatever is on the clipboard, and the link back onto it (macOS)',
-        'pbpaste | pastego send | pbcopy',
+        'pbpaste | gopaste send | pbcopy',
         p ? '# A saída de um comando' : "# A command's output",
-        'kubectl get secret db -o json | pastego send -expires 1h',
+        'kubectl get secret db -o json | gopaste send -expires 1h',
       ].join('\n'),
       password: [
         p ? '# Gera uma senha forte, envia, e mostra a senha para você repassar por outro canal' : '# Makes up a strong password, sends, and shows the password to pass on some other way',
-        'export PASTEGO_PASSWORD=$(openssl rand -base64 15)',
-        'pastego send credenciais.txt',
-        'echo "$PASTEGO_PASSWORD"',
-        'unset PASTEGO_PASSWORD',
+        'export GOPASTE_PASSWORD=$(openssl rand -base64 15)',
+        'gopaste send credenciais.txt',
+        'echo "$GOPASTE_PASSWORD"',
+        'unset GOPASTE_PASSWORD',
       ].join('\n'),
       open: [
         p ? '# Mostra o texto e salva os arquivos na pasta atual' : '# Prints the text and saves the files here',
-        `pastego open '${base}/s/…#…'`,
+        `gopaste open '${base}/s/…#…'`,
         p ? '# Os arquivos em outra pasta' : '# The files elsewhere',
-        "pastego open -o ~/Downloads '…'",
-        p ? '# Com senha (ou PASTEGO_PASSWORD)' : '# With a password (or PASTEGO_PASSWORD)',
-        "pastego open -password \"$PW\" '…'",
+        "gopaste open -o ~/Downloads '…'",
+        p ? '# Com senha (ou GOPASTE_PASSWORD)' : '# With a password (or GOPASTE_PASSWORD)',
+        "gopaste open -password \"$PW\" '…'",
         p ? '# Abre e já exclui, se ainda restarem aberturas' : '# Opens it, then deletes it if views are left',
-        "pastego open -delete '…'",
+        "gopaste open -delete '…'",
         p ? '# O texto direto para a área de transferência (macOS)' : '# The text straight onto the clipboard (macOS)',
-        "pastego open '…' | pbcopy",
+        "gopaste open '…' | pbcopy",
       ].join('\n'),
       remove: [
         p ? '# Quem enviou: o comando que o send mostrou' : '# Its sender: the command send printed',
-        `pastego delete ${base}/s/<id> <manage-key>`,
+        `gopaste delete ${base}/s/<id> <manage-key>`,
         p ? '# Quem recebeu: o link inteiro (e a senha, se tiver)' : '# A recipient: the whole link (and the password, if any)',
-        `pastego delete -password "$PW" '${base}/s/…#…'`,
+        `gopaste delete -password "$PW" '${base}/s/…#…'`,
       ].join('\n'),
     };
   });
@@ -96,13 +97,13 @@
     <h1><SquareTerminal size={22} /> {t().fromTerminal}</h1>
     {#if pt}
       <p class="lead">
-        O comando <code>pastego</code> envia e abre segredos pelo terminal, com a mesma criptografia desta página: o conteúdo é cifrado na
+        O comando <code>gopaste</code> envia e abre segredos pelo terminal, com a mesma criptografia desta página: o conteúdo é cifrado na
         sua máquina e só o link abre. Um link criado no terminal abre no navegador, e vice-versa. Bom para arquivos, saídas de comandos e
         scripts.
       </p>
     {:else}
       <p class="lead">
-        The <code>pastego</code> command sends and opens secrets from a terminal, with the same encryption as this page: the content is
+        The <code>gopaste</code> command sends and opens secrets from a terminal, with the same encryption as this page: the content is
         encrypted on your machine and only the link opens it. A link made in a terminal opens in a browser, and the other way round. Handy for
         files, the output of commands, and scripts.
       </p>
@@ -121,11 +122,11 @@
           {#if pt}
             Sem <code>sudo</code>, mova para uma pasta sua que esteja no <code>PATH</code>, como <code>~/.local/bin</code>. Baixado assim,
             pelo terminal, o macOS não bloqueia o binário; se baixar pelo navegador, libere com
-            <code>xattr -d com.apple.quarantine pastego</code>.
+            <code>xattr -d com.apple.quarantine gopaste</code>.
           {:else}
             Without <code>sudo</code>, move it to a folder of yours on your <code>PATH</code>, such as <code>~/.local/bin</code>. Downloaded
             this way, from a terminal, macOS doesn't block it; if you download it with a browser, let it run with
-            <code>xattr -d com.apple.quarantine pastego</code>.
+            <code>xattr -d com.apple.quarantine gopaste</code>.
           {/if}
         </p>
       {:else}
@@ -168,7 +169,7 @@
         <tbody>
           <tr><td><code>-expires</code></td><td>{pt ? `5m, 1h, 8h, 1d, 7d… (até ${duration(c.max_ttl)})` : `5m, 1h, 8h, 1d, 7d… (up to ${duration(c.max_ttl)})`}</td></tr>
           <tr><td><code>-views</code></td><td>{pt ? `quantas vezes pode ser aberto (até ${c.max_views})` : `how many times it can be opened (up to ${c.max_views})`}</td></tr>
-          <tr><td><code>-password</code></td><td>{pt ? 'exige também uma senha; ou PASTEGO_PASSWORD' : 'also asks for a password; or PASTEGO_PASSWORD'}</td></tr>
+          <tr><td><code>-password</code></td><td>{pt ? 'exige também uma senha; ou GOPASTE_PASSWORD' : 'also asks for a password; or GOPASTE_PASSWORD'}</td></tr>
           {#if c.default_hide_text}
             <tr><td><code>-mask=false</code></td><td>{pt ? 'mostra o texto direto, sem precisar clicar' : 'shows the text at once, without a click'}</td></tr>
           {:else}
@@ -214,17 +215,18 @@
             <code>send</code> mostra, se quiser apagar antes de expirar.
           </li>
           <li>O link é o próprio segredo: não o imprima em logs de CI que outras pessoas leem.</li>
-          <li>Todas as opções: <code>pastego send -h</code>, <code>pastego open -h</code>, <code>pastego delete -h</code>.</li>
+          <li>Todas as opções: <code>gopaste send -h</code>, <code>gopaste open -h</code>, <code>gopaste delete -h</code>.</li>
         {:else}
           <li>
             Links made in a terminal don't show under <em>Your recent links</em> in a browser: keep the delete command <code>send</code>
             prints, if you may want to delete one before it expires.
           </li>
           <li>The link is the secret: don't print it in CI logs other people read.</li>
-          <li>Every option: <code>pastego send -h</code>, <code>pastego open -h</code>, <code>pastego delete -h</code>.</li>
+          <li>Every option: <code>gopaste send -h</code>, <code>gopaste open -h</code>, <code>gopaste delete -h</code>.</li>
         {/if}
       </ul>
     </section>
+    <OpenSource />
   </main>
 </div>
 <Toasts />

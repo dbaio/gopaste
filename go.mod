@@ -1,4 +1,4 @@
-module github.com/dbaio/pastego
+module github.com/dbaio/gopaste
 
 go 1.26.0
 

@@ -1,4 +1,4 @@
-# Caddy in front of pastego, with HTTPS. Used by deploy/caddy/compose.yml,
+# Caddy in front of gopaste, with HTTPS. Used by deploy/caddy/compose.yml,
 # which passes DOMAIN from .env. For Caddy installed on the host instead,
 # replace {$DOMAIN} with your domain and app:8080 with 127.0.0.1:8080 (and set
 # PORT=127.0.0.1:8080 in .env).

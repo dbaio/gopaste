@@ -6,7 +6,7 @@
 # (the archives land in dist/).
 version: 2
 
-project_name: pastego
+project_name: gopaste
 
 before:
   hooks:
@@ -15,9 +15,9 @@ before:
     - npm --prefix web run build
 
 builds:
-  - id: pastego
-    main: ./cmd/pastego
-    binary: pastego
+  - id: gopaste
+    main: ./cmd/gopaste
+    binary: gopaste
     env:
       - CGO_ENABLED=0
     goos: [darwin, linux]
@@ -29,7 +29,7 @@ builds:
     mod_timestamp: "{{ .CommitTimestamp }}"
 
 archives:
-  # No version in the names, so releases/latest/download/pastego_<os>_<arch>.tar.gz
+  # No version in the names, so releases/latest/download/gopaste_<os>_<arch>.tar.gz
   # always gets the newest: the app's /cli page relies on it (DOWNLOAD_URL).
   - formats: [tar.gz]
     name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"

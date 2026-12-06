@@ -5,33 +5,33 @@
       "name": "no password",
       "seed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
       "password": "",
-      "access": "JPf7cfdGDVwdGPZhRot0obYznltxdMXhaAqlS4N67bs",
+      "access": "galBOAsi0MAMxdeigiDZ-vo5ZLLLskA4onwKZSveAf8",
       "nonce": "yMnKy8zNzs_Q0dLT",
-      "aad": "pastego/v1 manifest",
+      "aad": "gopaste/v1 manifest",
       "plaintext": "eyJ2IjoxLCJ0ZXh0IjoiaHVudGVyMiJ9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
-      "blob": "yMnKy8zNzs_Q0dLTndF26NCVNqy0q0Qvk-7pms9uYmHdLtWY7OLNmTERY6i5yQzmRfesVWzkT5Cf9TRmyUr4_z4ObiPeUqyHq7VBMijkMlQr4e6V5DnC0y1lR5KD49_1Bq5ofYwj6KbgsJnuPOMY9075eifg6t_suq6B5Dr5iB8oML7k89pfobgVc6mDdkNcPwG_YkGMvicWSjSlvnPWRfpGepU5UN8rcyJQD3wN6i426YURum4G2JwSkmMtPbAMJggUfV3rENfqZM3Rb9pzrsgOfTyLgYG08aGFUJfO3XnMVhKwT1p_7MwD5qB0uEs8qo_1sGH-b6cMqsVCt6pr-01eHraxu8xjTKpVCkNJ22mVGRkP6SewwxvWMGI"
+      "blob": "yMnKy8zNzs_Q0dLTnkdifN80UFEEd-Rh71WWItJQF_LEdUh6rU_v4nH-RJ7BuU2TzwiEJHP0ht2G4PYcaZ57pHaTeLdzOtCmq0cUAlYBGouB7TpjR_-4wf9p_KDxysFYP_f84CzelVVaTC3Z0UQLH785JYsF0zz2dSNJOhtZ0VT_nPYc-AtrktxlpHqB1dvRXJ0ASu8riujGgErqSjExQOeK9wnhvub5LfE3Gal__DB9VtfYewY3aC_GEq6LEUq_6pdLXthFPWxpf7G7XtK4lwG_JueMLd7BQuKII0l1oYtQp4yX4-qR05HaYUTJ3u2Duy41wJOk_YRyY01JXJxdNv6l5h-dNnMy5rj0uLU3JyWZ3ki7x4Bx8rOODo0"
     },
     {
       "name": "password",
       "seed": "KCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4_QEFCQ0RFRkc",
       "password": "correct horse ⚡ açaí",
-      "access": "kVgr1UA3qHc_1GHH9nzyTsb1BhepTKiMrjaRtp3C4IE",
-      "password_proof": "xuxCMhwHjzc0od-jkUlmC_4Ma69mtC0mhZ2X-kVTx9U",
+      "access": "lu9oBD8P-lAs313bE6AFyouskiwdGQhMjY5pAJMJv8U",
+      "password_proof": "6aHYtiPOZtDcAFKB9OIM-57ULxgzWGzgbNFJjBtPmPg",
       "nonce": "ycrLzM3Oz9DR0tPU",
-      "aad": "pastego/v1 manifest",
+      "aad": "gopaste/v1 manifest",
       "plaintext": "eyJ2IjoxLCJ0ZXh0IjoiZGI6IHBvc3RncmVzOi8vYXBwOnMzY3IzdEBkYi9hcHAiLCJmaWxlcyI6W3sibmFtZSI6ImlkX2VkMjU1MTkiLCJzaXplIjozfV0sIm1hc2siOnRydWV9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA",
-      "blob": "ycrLzM3Oz9DR0tPUFhO5c6WhTCL1vowIQ-_5I2O_8skWdgfpZC-QLpfJb_mAOsjcSJCzV1hhXoq4X3bgyM-23d953ZA1jdgBxiqA_UMsCxNQdAE0VK-7bkozl1lb9xXJspSnGQRvHPqa64m12WpSiAQJhYg6AejELtAttmsDX5MDW77FuvCdq7E88Lq9djr9zUi3cGxZbSVltX90LYuBaIqCRcvjRoOYIpfRYtDBcKwh_CceDU6Hrw5xbMEIS9LMh2oZAFwvEeTbzv7wJW5nrSEvV0PvrQAz35OLGzC8YeMDuiHf9aJqFWzPu66XQNK5wEEPRQrM1hojp495Gfq33uAgvadrOUfzJDDeRTd-lT-N6ofW6ug9m92hnNA"
+      "blob": "ycrLzM3Oz9DR0tPUmZAXvqI7Mf2x2u51gEkNojT47_jeI7PzTLbFKaPq0KJcvYNYc0IpMceakvKRzFHULkEium0_HedqbkzKf9-h1oPM8pS_x6L3gHIBEDrFGZAvTIW-Z3LwhAi33fy2rfTgrNg1mqDDyk0TSGiz5Qdu4enAbeaTx_p0OAaAGzH9y9Bo9kxAKUV0oOx1yr14LteNQ2s86bglcrCfz58c4VmKxZtdBp6biJMM3KY3IXgtmEUK94mz6jqjmHeYQpuBuROhKftQu8oLaLfXi9opiYeAHaFDdY962K33YRvgu3GdLEbWiR08gK7ZpzNVBz8azSZaOG2hMVugnIx0b7ZyWI4pPlAU2ZUSMA-ruSkBCJ6pZYw"
     },
     {
       "name": "decomposed password",
       "seed": "UFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm8",
       "password": "correct horse ⚡ açaí",
-      "access": "RDoQv9DaTdYBMxblM6WnSx7_BjEyip72Y8VIQ6rAi2M",
-      "password_proof": "AeESh-pwQOJc7yHb5l-a8Nu0UjbK-NjIloP0InzABf4",
+      "access": "nE1IcqdEMmdIsqFtEGcqeITqZsH_hnva35BEPIHe6PY",
+      "password_proof": "Shv3VCyZOs3Ddv-Orrd9QtZlIJ6X3wUQBacb5NWC3qc",
       "nonce": "ysvMzc7P0NHS09TV",
-      "aad": "pastego/v1 file 0",
+      "aad": "gopaste/v1 file 0",
       "plaintext": "AAEC",
-      "blob": "ysvMzc7P0NHS09TVS4cz7YY-RuhBFaYCb7nGbsFxdg"
+      "blob": "ysvMzc7P0NHS09TV32owFWodBbBM3bPinhBZXJxHOA"
     }
   ]
 }

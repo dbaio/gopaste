@@ -1,11 +1,15 @@
 <script lang="ts">
+  import Bug from '@lucide/svelte/icons/bug';
   import Ellipsis from '@lucide/svelte/icons/ellipsis';
+  import GitFork from '@lucide/svelte/icons/git-fork';
   import Monitor from '@lucide/svelte/icons/monitor';
   import Moon from '@lucide/svelte/icons/moon';
   import ShieldCheck from '@lucide/svelte/icons/shield-check';
   import SquareTerminal from '@lucide/svelte/icons/square-terminal';
+  import Star from '@lucide/svelte/icons/star';
   import Sun from '@lucide/svelte/icons/sun';
   import { t } from '../lib/i18n.svelte';
+  import { FORK_URL, ISSUES_URL, REPO_URL } from '../lib/project';
   import { app, type Prefs } from '../lib/state.svelte';
   import Dropdown from './Dropdown.svelte';
 
@@ -58,6 +62,10 @@
     <div class="menu-sep"></div>
     <a class="menu-item" href="/security" onclick={close}><ShieldCheck /> <span class="grow">{t().howItKeeps}</span></a>
     <a class="menu-item" href="/cli" onclick={close}><SquareTerminal /> <span class="grow">{t().fromTerminal}</span></a>
+    <div class="menu-sep"></div>
+    <a class="menu-item" href={REPO_URL} target="_blank" rel="noopener" onclick={close}><Star /> <span class="grow">{t().starOnGitHub}</span></a>
+    <a class="menu-item" href={FORK_URL} target="_blank" rel="noopener" onclick={close}><GitFork /> <span class="grow">{t().forkOnGitHub}</span></a>
+    <a class="menu-item" href={ISSUES_URL} target="_blank" rel="noopener" onclick={close}><Bug /> <span class="grow">{t().reportIssue}</span></a>
     {#if app.config.version}<p class="version">{app.config.app_name} {app.config.version}</p>{/if}
   {/snippet}
 </Dropdown>

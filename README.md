@@ -1,4 +1,4 @@
-<h1 align="center">pastego</h1>
+<h1 align="center">gopaste</h1>
 
 <p align="center">
   Share passwords, keys and files through links that destroy themselves.<br>
@@ -6,8 +6,18 @@
 </p>
 
 <p align="center">
-  <a href="go.mod"><img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/dbaio/pastego"></a>
+  <a href="https://github.com/dbaio/gopaste/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/dbaio/gopaste?style=flat&logo=github"></a>
+  <a href="https://github.com/dbaio/gopaste/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/dbaio/gopaste?style=flat&logo=github"></a>
+  <a href="https://github.com/dbaio/gopaste/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/dbaio/gopaste/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="go.mod"><img alt="Go version" src="https://img.shields.io/github/go-mod/go-version/dbaio/gopaste"></a>
   <a href="LICENSE"><img alt="License: BSD-2-Clause" src="https://img.shields.io/badge/license-BSD--2--Clause-blue"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/dbaio/gopaste">⭐ Star</a> ·
+  <a href="https://github.com/dbaio/gopaste/fork">Fork</a> ·
+  <a href="https://github.com/dbaio/gopaste/issues/new">Report an issue</a> ·
+  <a href="#quick-start">Self-host</a>
 </p>
 
 Paste a secret, pick how long it lives and how many times it can be opened,
@@ -88,8 +98,11 @@ use it from other machines, put it behind HTTPS: see [Hosting](#hosting).
 - **Network rules**: `ALLOWED_NETWORKS` limits who reaches the app at all,
   `CREATE_NETWORKS` who may create secrets (e.g. only from the office and the
   VPN, while partners can still open links sent to them).
-- **Command line**: `pastego send` and `pastego open`, with the same
+- **Command line**: `gopaste send` and `gopaste open`, with the same
   encryption, for terminals and scripts.
+- **Says where its code is**: every page links to this repository, with the
+  license and the version the server runs, so whoever receives a link can
+  read what encrypts it.
 - **Safe defaults**: strict CSP (the page runs only its own scripts and talks
   to no other server), no referrers, no framing, no indexing, rate limits,
   cross-origin writes refused, distroless non-root read-only container.
@@ -101,16 +114,16 @@ bytes. From it, and from the password when there is one, the browser derives:
 
 ```
 pw     = PBKDF2-HMAC-SHA256(NFC(password), salt = seed, 600 000 rounds)
-key    = HKDF-SHA256(seed ‖ pw, info "pastego/v1 encryption")    AES-256-GCM
-access = HKDF-SHA256(seed, info "pastego/v1 access")              proves the link
-proof  = HKDF-SHA256(pw, info "pastego/v1 password")              proves the password
+key    = HKDF-SHA256(seed ‖ pw, info "gopaste/v1 encryption")    AES-256-GCM
+access = HKDF-SHA256(seed, info "gopaste/v1 access")              proves the link
+proof  = HKDF-SHA256(pw, info "gopaste/v1 password")              proves the password
 ```
 
 (`seed` alone where there is no password.) The text and the file names and
 types go in a JSON *manifest*, padded with spaces to a multiple of 256 bytes
 so the length of a short password doesn't show. The manifest and each file
 are sealed separately: a random 12-byte nonce, then the ciphertext and tag,
-with their role (`pastego/v1 manifest`, `pastego/v1 file 0`…) as additional
+with their role (`gopaste/v1 manifest`, `gopaste/v1 file 0`…) as additional
 data, so they can't be swapped around.
 
 The server stores the blobs and SHA-256 of `access` and `proof`, and asks for
@@ -202,8 +215,8 @@ overrides in a `.env` file next to `docker-compose.yml` (see [`.env.example`](.e
 | --- | --- | --- |
 | `PORT` | `8080` | Host port (Compose only); `127.0.0.1:8080` to accept local connections only. |
 | `PUBLIC_URL` | browser origin | Base URL of links, e.g. `https://paste.example.com`. |
-| `APP_NAME` | `pastego` | Name shown in the pages, their titles and link previews in chat apps (e.g. `Send`). The command line, image and protocol keep the name pastego. |
-| `DOWNLOAD_URL` | GitHub's latest release | Where the `/cli` page tells people to download the command line from: a folder holding `pastego_<os>_<arch>.tar.gz`, e.g. an internal mirror. `off` leaves only `go install`. |
+| `APP_NAME` | `gopaste` | Name shown in the pages, their titles and link previews in chat apps (e.g. `Send`). The command line, image and protocol keep the name gopaste. |
+| `DOWNLOAD_URL` | GitHub's latest release | Where the `/cli` page tells people to download the command line from: a folder holding `gopaste_<os>_<arch>.tar.gz`, e.g. an internal mirror. `off` leaves only `go install`. |
 | `MAX_TTL` | `7d` | The longest a link may work (`30m`, `12h`, `7d`…). |
 | `MAX_VIEWS` | `100` | The most views a sender may allow. |
 | `DEFAULT_TTL` | `1h` | The expiry a new secret starts with, up to `MAX_TTL`. |
@@ -250,7 +263,7 @@ from the company's CA.
 
 ### nginx
 
-[`deploy/nginx/pastego.conf`](deploy/nginx/pastego.conf) is a server block
+[`deploy/nginx/gopaste.conf`](deploy/nginx/gopaste.conf) is a server block
 for nginx on the host, with the app published on `127.0.0.1:8080`. It
 overwrites `X-Forwarded-For` with the connecting address, so the app's
 `TRUST_PROXY=1` can rely on it for `ALLOWED_NETWORKS`.
@@ -291,29 +304,29 @@ no version in their names, so the newest is always one URL away:
 ```sh
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 arch=$(uname -m | sed -e 's/x86_64/amd64/' -e 's/aarch64/arm64/')
-curl -fsSL "https://github.com/dbaio/pastego/releases/latest/download/pastego_${os}_${arch}.tar.gz" | tar -xzf - pastego
-sudo mv pastego /usr/local/bin/
+curl -fsSL "https://github.com/dbaio/gopaste/releases/latest/download/gopaste_${os}_${arch}.tar.gz" | tar -xzf - gopaste
+sudo mv gopaste /usr/local/bin/
 ```
 
-or, with Go: `go install github.com/dbaio/pastego/cmd/pastego@latest`. Then:
+or, with Go: `go install github.com/dbaio/gopaste/cmd/gopaste@latest`. Then:
 
 ```sh
-export PASTEGO_URL=https://paste.example.com
+export GOPASTE_URL=https://paste.example.com
 
-echo 'hunter2' | pastego send                      # the server's defaults (DEFAULT_*)
-pastego send -expires 1d -views 3 id_ed25519 .env  # files, flags first
-kubectl get secret db -o json | pastego send -expires 8h -password "$PW"
+echo 'hunter2' | gopaste send                      # the server's defaults (DEFAULT_*)
+gopaste send -expires 1d -views 3 id_ed25519 .env  # files, flags first
+kubectl get secret db -o json | gopaste send -expires 8h -password "$PW"
 
-pastego open 'https://paste.example.com/s/…#…'    # quote it: # starts a shell comment
-pastego open -o ~/Downloads -password "$PW" '…'
-pastego open -delete '…'                          # then delete it, if views are left
-pastego delete https://paste.example.com/s/<id> <manage-key>   # as its sender
-pastego delete -password "$PW" '…#…'              # as a recipient: the whole link
+gopaste open 'https://paste.example.com/s/…#…'    # quote it: # starts a shell comment
+gopaste open -o ~/Downloads -password "$PW" '…'
+gopaste open -delete '…'                          # then delete it, if views are left
+gopaste delete https://paste.example.com/s/<id> <manage-key>   # as its sender
+gopaste delete -password "$PW" '…#…'              # as a recipient: the whole link
 ```
 
 `send` prints the link on stdout and, on stderr, when it expires and the
-`pastego delete` command that destroys it early. `-password` can also come
-from `PASTEGO_PASSWORD`, which keeps it out of the shell history and `ps`.
+`gopaste delete` command that destroys it early. `-password` can also come
+from `GOPASTE_PASSWORD`, which keeps it out of the shell history and `ps`.
 `open` prints the text and saves the files, never overwriting one (`a (2).txt`).
 Without `-expires`, `-views` or `-mask`, a secret gets the server's defaults,
 as from the form (`DEFAULT_TTL`, `DEFAULT_VIEWS`, `DEFAULT_HIDE_TEXT`):
@@ -347,7 +360,7 @@ make dev-server   # terminal 2: Go server on :8080
 make dev-web      # terminal 3: Vite with hot reload on :5173 (proxies to :8080)
 
 make test         # go test -race ./..., svelte-check, browser crypto vs Go vectors
-make build        # bin/pastego with the UI embedded
+make build        # bin/gopaste with the UI embedded
 ```
 
 The development pages are on `localhost`, where browsers allow encryption
@@ -360,7 +373,7 @@ If the encryption changes on purpose, regenerate the vectors with
 ### Layout
 
 ```
-cmd/pastego/        entry point: the server, and send / open / delete / healthcheck
+cmd/gopaste/        entry point: the server, and send / open / delete / healthcheck
 internal/config/    environment configuration
 internal/seal/      the encryption scheme in Go, with the shared test vectors
 internal/client/    sending and opening secrets over the API (CLI, tests)

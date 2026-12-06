@@ -10,12 +10,14 @@
   import Composer, { type CreatedLink } from './components/Composer.svelte';
   import Created from './components/Created.svelte';
   import Notice from './components/Notice.svelte';
+  import OpenSource from './components/OpenSource.svelte';
   import RecentLinks from './components/RecentLinks.svelte';
   import Toasts from './components/Toasts.svelte';
   import TopBar from './components/TopBar.svelte';
   import { canEncrypt } from './lib/crypto';
   import { duration } from './lib/format';
   import { t } from './lib/i18n.svelte';
+  import { REPO_URL } from './lib/project';
   import { app } from './lib/state.svelte';
 
   let created = $state<CreatedLink | null>(null);
@@ -57,11 +59,14 @@
     {/if}
 
     {#if secure && app.configLoaded && !app.configError}<RecentLinks />{/if}
+    <OpenSource />
   </main>
   <footer>
     <a href="/security">{t().howAppKeeps(app.config.app_name)}</a>
     <span aria-hidden="true">·</span>
     <a href="/cli">{t().fromTerminal}</a>
+    <span aria-hidden="true">·</span>
+    <a href={REPO_URL} target="_blank" rel="noopener">{t().sourceCode}</a>
   </footer>
 </div>
 <Toasts />
@@ -105,6 +110,10 @@
     margin: 40px auto 0;
   }
   footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 0;
     padding: 16px 16px max(20px, env(safe-area-inset-bottom));
     color: var(--text-3);
     font-size: 12.5px;
@@ -122,6 +131,13 @@
   @media (max-width: 640px) {
     h1 {
       font-size: 22px;
+    }
+    /* The links wrap here, and would leave their dots at the ends. */
+    footer {
+      column-gap: 16px;
+    }
+    footer span {
+      display: none;
     }
   }
 </style>

@@ -21,10 +21,10 @@ import (
 	"github.com/alicebob/miniredis/v2"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/dbaio/pastego/internal/client"
-	"github.com/dbaio/pastego/internal/config"
-	"github.com/dbaio/pastego/internal/seal"
-	"github.com/dbaio/pastego/internal/store"
+	"github.com/dbaio/gopaste/internal/client"
+	"github.com/dbaio/gopaste/internal/config"
+	"github.com/dbaio/gopaste/internal/seal"
+	"github.com/dbaio/gopaste/internal/store"
 )
 
 func TestMain(m *testing.M) {
@@ -314,7 +314,7 @@ func TestManage(t *testing.T) {
 		t.Fatal(err)
 	}
 	status, in := e.info(sent.ID, "X-Manage-Key", sent.ManageKey)
-	if status != 200 || len(in.Log) != 1 || in.Log[0].IP != "127.0.0.1" || in.Log[0].UserAgent != "pastego-cli" || in.Log[0].At.IsZero() {
+	if status != 200 || len(in.Log) != 1 || in.Log[0].IP != "127.0.0.1" || in.Log[0].UserAgent != "gopaste-cli" || in.Log[0].At.IsZero() {
 		t.Fatalf("manager's info %d %+v", status, in)
 	}
 

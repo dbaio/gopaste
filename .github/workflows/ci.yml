@@ -90,7 +90,7 @@ jobs:
   # On a tag v1.2.3, GoReleaser (.goreleaser.yaml) publishes the binary
   # (server and command line in one) for macOS and Linux as a GitHub release.
   # The archives carry no version in their names, so
-  # releases/latest/download/pastego_<os>_<arch>.tar.gz always gets the
+  # releases/latest/download/gopaste_<os>_<arch>.tar.gz always gets the
   # newest: the app's /cli page relies on it (DOWNLOAD_URL).
   release:
     if: startsWith(github.ref, 'refs/tags/v')

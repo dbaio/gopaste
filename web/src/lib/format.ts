@@ -99,10 +99,10 @@ export function remaining(iso: string, now: number): string {
   return unit(Math.max(1, Math.ceil(s / 60)), 'minute');
 }
 
-/** "Firefox on Windows", "pastego-cli", from a user agent. */
+/** "Firefox on Windows", "gopaste-cli", from a user agent. */
 export function browser(ua = ''): string {
   if (!ua) return '';
-  const cli = /^(curl|Wget|pastego-cli|Go-http-client|python-requests|HTTPie)[/ ]?/i.exec(ua);
+  const cli = /^(curl|Wget|gopaste-cli|Go-http-client|python-requests|HTTPie)[/ ]?/i.exec(ua);
   if (cli) return cli[1];
   const name = /Edg\//.test(ua)
     ? 'Edge'

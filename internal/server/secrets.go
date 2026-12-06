@@ -15,8 +15,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/dbaio/pastego/internal/seal"
-	"github.com/dbaio/pastego/internal/store"
+	"github.com/dbaio/gopaste/internal/seal"
+	"github.com/dbaio/gopaste/internal/store"
 )
 
 // manifestSlack is what a manifest may hold beyond the text: JSON, the names

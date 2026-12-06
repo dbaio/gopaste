@@ -1,4 +1,4 @@
-// Package client sends and opens secrets on a pastego server, encrypting and
+// Package client sends and opens secrets on a gopaste server, encrypting and
 // decrypting them as the browser does.
 package client
 
@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dbaio/pastego/internal/seal"
+	"github.com/dbaio/gopaste/internal/seal"
 )
 
 // Client talks to the server at Base (https://paste.example.com).
@@ -247,7 +247,7 @@ func (c *Client) do(ctx context.Context, method, path, ctype string, body io.Rea
 	}
 	ua := c.UserAgent
 	if ua == "" {
-		ua = "pastego-cli"
+		ua = "gopaste-cli"
 	}
 	req.Header.Set("User-Agent", ua)
 	for k, v := range headers {

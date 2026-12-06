@@ -29,6 +29,19 @@ const en = {
   howItKeeps: 'How it keeps secrets',
   howAppKeeps: (app: string) => `How ${app} keeps secrets`,
   fromTerminal: 'Use it from the terminal',
+  sourceCode: 'Source code',
+  onGitHub: 'gopaste on GitHub: the source code and issues',
+  madeWith: (app: string) => `${app} is made with gopaste.`,
+  ossBody:
+    'is free and open source. The code that encrypts your secrets is public: read it, star it on GitHub, or run your own server.',
+  star: 'Star',
+  fork: 'Fork',
+  starOnGitHub: 'Star on GitHub',
+  forkOnGitHub: 'Fork on GitHub',
+  selfHost: 'Self-host',
+  reportIssue: 'Report an issue',
+  license: 'BSD 2-Clause license',
+  versionRunning: (v: string) => `version ${v}`,
   password: 'Password',
   passwordProtected: 'Password protected',
   showPassword: 'Show password',
@@ -220,6 +233,19 @@ const pt: Messages = {
   howItKeeps: 'Como ele protege os segredos',
   howAppKeeps: (app) => `Como o ${app} protege os segredos`,
   fromTerminal: 'Usar pelo terminal',
+  sourceCode: 'Código-fonte',
+  onGitHub: 'gopaste no GitHub: o código-fonte e as issues',
+  madeWith: (app) => `O ${app} é feito com o gopaste.`,
+  ossBody:
+    'é livre e de código aberto. O código que criptografa os seus segredos é público: leia, dê uma estrela no GitHub ou rode o seu próprio servidor.',
+  star: 'Estrela',
+  fork: 'Fork',
+  starOnGitHub: 'Dar estrela no GitHub',
+  forkOnGitHub: 'Fazer fork no GitHub',
+  selfHost: 'Hospedar o seu',
+  reportIssue: 'Relatar um problema',
+  license: 'Licença BSD 2-Clause',
+  versionRunning: (v) => `versão ${v}`,
   password: 'Senha',
   passwordProtected: 'Protegido por senha',
   showPassword: 'Mostrar a senha',
@@ -392,7 +418,7 @@ function detect(): Lang {
   return 'en';
 }
 
-let pref = $state<LangPref>(read<{ lang?: LangPref }>('pastego:prefs', {}).lang ?? 'auto');
+let pref = $state<LangPref>(read<{ lang?: LangPref }>('gopaste:prefs', {}).lang ?? 'auto');
 let detected = $state<Lang>(detect());
 
 if (typeof addEventListener !== 'undefined') addEventListener('languagechange', () => (detected = detect()));

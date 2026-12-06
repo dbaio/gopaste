@@ -1,7 +1,7 @@
-// Command pastego shares text and files that destroy themselves: encrypted
+// Command gopaste shares text and files that destroy themselves: encrypted
 // in the browser, kept in Redis only as ciphertext, gone after a set number
 // of views or a set time. The same binary is the server and a command-line
-// client (pastego send, open, delete).
+// client (gopaste send, open, delete).
 package main
 
 import (
@@ -18,10 +18,10 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/dbaio/pastego/internal/config"
-	"github.com/dbaio/pastego/internal/server"
-	"github.com/dbaio/pastego/internal/store"
-	"github.com/dbaio/pastego/web"
+	"github.com/dbaio/gopaste/internal/config"
+	"github.com/dbaio/gopaste/internal/server"
+	"github.com/dbaio/gopaste/internal/store"
+	"github.com/dbaio/gopaste/web"
 )
 
 var version = "dev"
@@ -44,7 +44,7 @@ func main() {
 			usage()
 			return
 		default:
-			fmt.Fprintf(os.Stderr, "pastego: unknown command %q\n\n", os.Args[1])
+			fmt.Fprintf(os.Stderr, "gopaste: unknown command %q\n\n", os.Args[1])
 			usage()
 			os.Exit(2)
 		}
@@ -56,13 +56,13 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, `pastego shares text and files that destroy themselves.
+	fmt.Fprint(os.Stderr, `gopaste shares text and files that destroy themselves.
 
-  pastego                     run the server (settings from the environment, see README)
-  pastego send [flags] [file…] share stdin and/or files; prints the link
-  pastego open [flags] <link> print a secret, save its files
-  pastego delete <link> [key] destroy a secret (as its creator, or a recipient)
-  pastego version
+  gopaste                     run the server (settings from the environment, see README)
+  gopaste send [flags] [file…] share stdin and/or files; prints the link
+  gopaste open [flags] <link> print a secret, save its files
+  gopaste delete <link> [key] destroy a secret (as its creator, or a recipient)
+  gopaste version
 
 Run a command with -h for its flags.
 `)

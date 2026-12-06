@@ -54,7 +54,7 @@ func Load() (Config, error) {
 		ListenAddr:   env("LISTEN_ADDR", ":8080"),
 		RedisURL:     env("REDIS_URL", "redis://localhost:6379/0"),
 		PublicURL:    strings.TrimRight(env("PUBLIC_URL", ""), "/"),
-		AppName:      env("APP_NAME", "pastego"),
+		AppName:      env("APP_NAME", "gopaste"),
 		DownloadURL:  strings.TrimRight(env("DOWNLOAD_URL", DefaultDownloadURL), "/"),
 		LogLevel:     env("LOG_LEVEL", "info"),
 		LogFormat:    env("LOG_FORMAT", "text"),
@@ -141,9 +141,9 @@ func Load() (Config, error) {
 }
 
 // DefaultDownloadURL is where the CI publishes the command line: the latest
-// GitHub release, whose archives are named pastego_<os>_<arch>.tar.gz
+// GitHub release, whose archives are named gopaste_<os>_<arch>.tar.gz
 // (.goreleaser.yaml).
-const DefaultDownloadURL = "https://github.com/dbaio/pastego/releases/latest/download"
+const DefaultDownloadURL = "https://github.com/dbaio/gopaste/releases/latest/download"
 
 func env(key, def string) string {
 	if v, ok := os.LookupEnv(key); ok && strings.TrimSpace(v) != "" {

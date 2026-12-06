@@ -12,7 +12,7 @@ func TestDefaults(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if c.ListenAddr != ":8080" || c.AppName != "pastego" || c.MaxTTL != 7*24*time.Hour || c.DefaultTTL != time.Hour ||
+	if c.ListenAddr != ":8080" || c.AppName != "gopaste" || c.MaxTTL != 7*24*time.Hour || c.DefaultTTL != time.Hour ||
 		c.MaxViews != 100 || c.MaxTextSize != 512<<10 || c.MaxFileSize != 1<<20 || c.MaxFiles != 3 || c.MaxAttempts != 5 ||
 		!c.ViewLog || c.RateLimit != 300 || c.CreateLimit != 30 || c.ProxyHops != 0 || c.AllowedNetworks != nil || c.CreateNetworks != nil ||
 		c.DownloadURL != DefaultDownloadURL || c.DefaultViews != 1 || c.DefaultPassword || !c.DefaultHideText {
@@ -94,8 +94,8 @@ func TestParseDuration(t *testing.T) {
 }
 
 func TestDownloadURL(t *testing.T) {
-	t.Setenv("DOWNLOAD_URL", "https://files.example.com/pastego/")
-	if c, err := Load(); err != nil || c.DownloadURL != "https://files.example.com/pastego" {
+	t.Setenv("DOWNLOAD_URL", "https://files.example.com/gopaste/")
+	if c, err := Load(); err != nil || c.DownloadURL != "https://files.example.com/gopaste" {
 		t.Fatalf("%q %v", c.DownloadURL, err)
 	}
 	t.Setenv("DOWNLOAD_URL", "off")

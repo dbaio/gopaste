@@ -1,4 +1,4 @@
-// Package seal is pastego's encryption, the same the browser does
+// Package seal is gopaste's encryption, the same the browser does
 // (web/src/lib/crypto.ts). The command-line client and the tests use it; the
 // server never does: it only ever holds what Seal produces.
 //
@@ -6,9 +6,9 @@
 // send to the server. From it, and from the password when there is one, come:
 //
 //	pw     = PBKDF2-HMAC-SHA256(NFC(password), salt = seed, 600 000 rounds, 32 bytes)
-//	key    = HKDF-SHA256(seed || pw, info "pastego/v1 encryption")  the AES-256-GCM key
-//	access = HKDF-SHA256(seed, info "pastego/v1 access")            shows the server the link
-//	proof  = HKDF-SHA256(pw, info "pastego/v1 password")            shows the server the password
+//	key    = HKDF-SHA256(seed || pw, info "gopaste/v1 encryption")  the AES-256-GCM key
+//	access = HKDF-SHA256(seed, info "gopaste/v1 access")            shows the server the link
+//	proof  = HKDF-SHA256(pw, info "gopaste/v1 password")            shows the server the password
 //
 // (seed alone where there is no password.) The server keeps SHA-256 hashes of
 // access and proof, and asks for them before it hands out the ciphertext, so
@@ -44,7 +44,7 @@ const (
 	Overhead   = NonceSize + 16 // what sealing adds to a plaintext
 	Version    = 1
 
-	ManifestAAD = "pastego/v1 manifest"
+	ManifestAAD = "gopaste/v1 manifest"
 	padding     = 256 // manifests are padded to a multiple of this
 )
 
@@ -56,7 +56,7 @@ var iterations = Iterations
 func FastKeysForTesting() { iterations = 1000 }
 
 // FileAAD is the additional data of the i-th attached file.
-func FileAAD(i int) string { return "pastego/v1 file " + strconv.Itoa(i) }
+func FileAAD(i int) string { return "gopaste/v1 file " + strconv.Itoa(i) }
 
 var ErrDecrypt = errors.New("seal: the secret could not be decrypted")
 
@@ -90,11 +90,11 @@ func Derive(seed []byte, password string) (*Keys, error) {
 			return nil, err
 		}
 		ikm = append(slices.Clone(seed), pw...)
-		if proof, err = hkdf.Key(sha256.New, pw, nil, "pastego/v1 password", ProofSize); err != nil {
+		if proof, err = hkdf.Key(sha256.New, pw, nil, "gopaste/v1 password", ProofSize); err != nil {
 			return nil, err
 		}
 	}
-	key, err := hkdf.Key(sha256.New, ikm, nil, "pastego/v1 encryption", 32)
+	key, err := hkdf.Key(sha256.New, ikm, nil, "gopaste/v1 encryption", 32)
 	if err != nil {
 		return nil, err
 	}
@@ -111,7 +111,7 @@ func Derive(seed []byte, password string) (*Keys, error) {
 
 // AccessKey is Derive's Access alone, without the cost of a password.
 func AccessKey(seed []byte) ([]byte, error) {
-	return hkdf.Key(sha256.New, seed, nil, "pastego/v1 access", ProofSize)
+	return hkdf.Key(sha256.New, seed, nil, "gopaste/v1 access", ProofSize)
 }
 
 // Seal encrypts plain for the role aad (ManifestAAD or FileAAD).
