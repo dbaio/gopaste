@@ -176,6 +176,7 @@ const en = {
   alreadyOpened: 'Already opened',
   alreadyOpenedBody: (at: string) =>
     `This secret was opened ${at} and then destroyed. If that wasn't you, someone else had the link: tell whoever sent it.`,
+  openedFrom: (ip: string, browser: string) => `Opened from IP address ${ip}${browser && `, with ${browser}`}.`,
   deletedBySenderBody: (at: string) => `Whoever sent this secret deleted it ${at}.`,
   deletedByRecipientBody: (at: string) => `Someone who had the link deleted this secret ${at}, after reading it.`,
   destroyed: 'Destroyed',
@@ -369,6 +370,7 @@ const pt: Messages = {
   alreadyOpened: 'Já foi aberto',
   alreadyOpenedBody: (at) =>
     `Este segredo foi aberto ${at} e depois destruído. Se não foi você, outra pessoa tinha o link: avise quem enviou.`,
+  openedFrom: (ip, browser) => `Aberto do IP ${ip}${browser && `, com ${browser}`}.`,
   deletedBySenderBody: (at) => `Quem enviou este segredo o excluiu ${at}.`,
   deletedByRecipientBody: (at) => `Alguém que tinha o link excluiu este segredo ${at}, depois de lê-lo.`,
   destroyed: 'Destruído',

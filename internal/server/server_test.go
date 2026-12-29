@@ -125,6 +125,7 @@ type info struct {
 	DeletedBy      string       `json:"deleted_by"`
 	FailedAttempts *int         `json:"failed_attempts"`
 	Log            []store.View `json:"log"`
+	LastView       *store.View  `json:"last_view"`
 }
 
 // info asks for a secret's description with a key header.
@@ -338,6 +339,46 @@ func TestManage(t *testing.T) {
 	}
 }
 
+func TestLastView(t *testing.T) {
+	e := setup(t)
+	sent := e.send(client.SendOptions{Text: "x", Views: 2})
+	access := accessOf(t, sent.Link)
+	if _, err := e.open(sent.Link, ""); err != nil {
+		t.Fatal(err)
+	}
+	// While it can still be opened, only its creator sees who did.
+	if _, in := e.info(sent.ID, "X-Access-Key", access); in.LastView != nil || in.Log != nil {
+		t.Fatalf("active %+v", in)
+	}
+	if _, err := e.open(sent.Link, ""); err != nil {
+		t.Fatal(err)
+	}
+	// Once burned, the link tells of the last view, and of no other.
+	_, in := e.info(sent.ID, "X-Access-Key", access)
+	if v := in.LastView; v == nil || v.IP != "127.0.0.1" || v.UserAgent != "gopaste-cli" || v.At.IsZero() {
+		t.Fatalf("last view %+v", v)
+	}
+	if in.Log != nil || in.FailedAttempts != nil {
+		t.Fatalf("the creator's details for a recipient %+v", in)
+	}
+	// The ID alone still tells nothing.
+	if status, in := e.info(sent.ID, "X-Access-Key", ""); status != 404 || in.LastView != nil {
+		t.Fatalf("without a key: %d %+v", status, in)
+	}
+
+	// Deleted before its last view: who read it stays with the creator.
+	other := e.send(client.SendOptions{Text: "y", Views: 2})
+	if _, err := e.open(other.Link, ""); err != nil {
+		t.Fatal(err)
+	}
+	if err := client.Delete(context.Background(), nil, other.Link, other.ManageKey); err != nil {
+		t.Fatal(err)
+	}
+	if _, in := e.info(other.ID, "X-Access-Key", accessOf(t, other.Link)); in.LastView != nil {
+		t.Fatalf("deleted %+v", in)
+	}
+}
+
 func TestRecipientDeletes(t *testing.T) {
 	e := setup(t)
 	ctx := context.Background()
@@ -415,6 +456,10 @@ func TestViewLogOff(t *testing.T) {
 	_, in := e.info(sent.ID, "X-Manage-Key", sent.ManageKey)
 	if len(in.Log) != 1 || in.Log[0].IP != "" || in.Log[0].UserAgent != "" || in.Log[0].At.IsZero() {
 		t.Fatalf("%+v", in.Log)
+	}
+	_, _ = e.open(sent.Link, "")
+	if _, in := e.info(sent.ID, "X-Access-Key", accessOf(t, sent.Link)); in.Status != store.Burned || in.LastView != nil {
+		t.Fatalf("burned %+v", in)
 	}
 }
 

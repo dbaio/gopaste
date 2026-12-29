@@ -254,6 +254,9 @@ type secretJSON struct {
 	Size      int64      `json:"size"`
 	DeletedBy string     `json:"deleted_by,omitempty"`
 
+	// The view that burned it, unless the view log is off.
+	LastView *store.View `json:"last_view,omitempty"`
+
 	// For the creator only.
 	FailedAttempts *int         `json:"failed_attempts,omitempty"`
 	Log            []store.View `json:"log,omitempty"`
@@ -261,8 +264,10 @@ type secretJSON struct {
 
 // GET /api/secrets/{id} describes a secret, never its content, to whoever
 // shows its access key (X-Access-Key: from the link) or its manage key
-// (X-Manage-Key: given to its creator), who also gets the view log. Without
-// either, a secret is "not found", like one that never existed.
+// (X-Manage-Key: given to its creator), who also gets the view log. Once it is
+// burned, both get its last view, so that a recipient who didn't open it can
+// tell who did. Without either key, a secret is "not found", like one that
+// never existed.
 func (s *Server) getSecret(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	if !store.ValidID(id) {
@@ -288,11 +293,19 @@ func (s *Server) getSecret(w http.ResponseWriter, r *http.Request) {
 		MaxViews: sec.MaxViews, Views: sec.Views, Password: sec.Password, Files: sec.Files, Size: sec.Size,
 		DeletedBy: sec.DeletedBy,
 	}
-	if manager {
-		out.FailedAttempts = &sec.Failures
-		if out.Log, err = s.store.Views(r.Context(), id); err != nil {
+	showLast := s.cfg.ViewLog && sec.Status == store.Burned
+	if manager || showLast {
+		views, err := s.store.Views(r.Context(), id)
+		if err != nil {
 			internalError(w, r, err)
 			return
+		}
+		if manager {
+			out.FailedAttempts = &sec.Failures
+			out.Log = views
+		}
+		if showLast && len(views) > 0 {
+			out.LastView = &views[0]
 		}
 	}
 	writeJSON(w, http.StatusOK, out)

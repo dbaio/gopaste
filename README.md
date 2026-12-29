@@ -87,8 +87,9 @@ use it from other machines, put it behind HTTPS: see [Hosting](#hosting).
   can be deleted by whoever opened it, right after copying it, rather than
   wait for it to expire. It takes the same proofs as opening it, and a wrong
   password counts as a try.
-- **Tells you what happened**: a link that was already opened says when, so a
-  recipient who did not open it knows someone else did. A link destroyed by
+- **Tells you what happened**: a link that was already opened says when, and
+  from which IP address and browser (unless `VIEW_LOG=off`), so a recipient
+  who did not open it knows someone else did. A link destroyed by
   wrong passwords, or deleted by its sender or a recipient, says so too.
 - **Senders keep track**: *Your recent links* lists the links a browser made,
   whether and when they were opened (and from which IP address and browser,
@@ -187,6 +188,7 @@ paste:{id}        HASH  status, created, expires, max_views, views, failures,
                         password and manage keys, and while it is active its blobs:
                         m (the manifest), f0, f1… (the files)
 paste:{id}:views  LIST  {at, ip, user_agent} per view, for the sender
+                        (and the last one for the link, once burned)
 paste:rl:…        rate-limit counters, a minute each
 ```
 
@@ -231,7 +233,7 @@ overrides in a `.env` file next to `docker-compose.yml` (see [`.env.example`](.e
 | `MAX_FILE_SIZE` | `1MB` | Each attached file. |
 | `MAX_FILES` | `3` | Files per secret; `0` turns attachments off. |
 | `MAX_PASSWORD_ATTEMPTS` | `5` | Wrong passwords before a secret is destroyed; `0` = no limit. |
-| `VIEW_LOG` | `on` | Show senders the IP address and browser of each view; `off` keeps only the time. |
+| `VIEW_LOG` | `on` | Show senders the IP address and browser of each view, and whoever has a used-up link those of its last view; `off` keeps only the time. |
 | `ALLOWED_NETWORKS` | anyone | Who may reach the app: CIDRs or addresses, comma separated. `/healthz` stays open. |
 | `CREATE_NETWORKS` | anyone | Who may create secrets. Links open from anywhere `ALLOWED_NETWORKS` lets in. |
 | `RATE_LIMIT` | `300` | API calls per minute per client IP; `0` = unlimited. |
@@ -346,7 +348,7 @@ client must implement [the scheme](#how-secrets-are-kept), as
 | Method and path | What it does |
 | --- | --- |
 | `POST /api/secrets` | Creates a secret. Fields: `manifest` (sealed), `file` (sealed, repeated, in the manifest's order), `expires` (seconds), `views`, `access`, `password` (proof, optional); keys and proofs in unpadded base64url. Answers 201 `{id, manage_key, expires_at, max_views, password, files, size}`. |
-| `GET /api/secrets/{id}` | Describes a secret, never its content, with `X-Access-Key: <access>`. With `X-Manage-Key: <manage_key>` instead, also `failed_attempts` and `log` (the views). `status` is `active`, `burned`, `deleted` or `locked`. |
+| `GET /api/secrets/{id}` | Describes a secret, never its content, with `X-Access-Key: <access>`. With `X-Manage-Key: <manage_key>` instead, also `failed_attempts` and `log` (the views). `status` is `active`, `burned`, `deleted` or `locked`; when `burned`, `last_view` is `{at, ip, user_agent}` of the view that used it up, unless `VIEW_LOG=off`. |
 | `POST /api/secrets/{id}/open` | `{"access": "…", "password": "…"}`. Uses up a view: 200 `{manifest, files, views, max_views, burned}` (blobs in standard base64); 401 with `password_required` or `attempts_left`; 410 with `state` when it ended. |
 | `DELETE /api/secrets/{id}` | For its sender, with `X-Manage-Key`; for a recipient, with `X-Access-Key` and, if it has a password, `X-Password-Proof` (a wrong one counts as a try, and answers 401 like opening). 204, or 410 if it had already ended. `GET` then shows `deleted_by`: `creator` or `recipient`. |
 | `GET /api/config` | Limits, and `can_create` for the caller's network. |

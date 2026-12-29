@@ -86,6 +86,10 @@ proof  = HKDF-SHA256(pw, "gopaste/v1 password")</pre>
           </li>
           {#if c.view_log}
             <li>Só para quem enviou: quando cada abertura aconteceu, e o endereço IP e o navegador de quem abriu.</li>
+            <li>
+              Depois que o segredo é destruído pela última abertura, quem tem o link completo também vê o endereço IP e o navegador dessa
+              abertura, para saber quem o abriu.
+            </li>
           {:else}
             <li>Só para quem enviou: quando cada abertura aconteceu (não de onde: este servidor não registra).</li>
           {/if}
@@ -192,6 +196,10 @@ proof  = HKDF-SHA256(pw, "gopaste/v1 password")</pre>
           </li>
           {#if c.view_log}
             <li>For the sender only: when each view happened, and the viewer's IP address and browser.</li>
+            <li>
+              Once the last view destroys the secret, whoever has the whole link also sees the IP address and browser of that view, to tell
+              who opened it.
+            </li>
           {:else}
             <li>For the sender only: when each view happened (not from where: this server doesn't record it).</li>
           {/if}
