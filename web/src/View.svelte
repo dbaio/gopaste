@@ -44,7 +44,7 @@
     type FileInfo,
   } from './lib/crypto';
   import { cssMask, maskedType, notALogin } from './lib/fields';
-  import { at, bytes, countdown } from './lib/format';
+  import { at, browser, bytes, countdown } from './lib/format';
   import { errorText, t } from './lib/i18n.svelte';
   import { app } from './lib/state.svelte';
   import type { SecretInfo, Status } from './lib/types';
@@ -246,7 +246,12 @@
       <Notice icon={SearchX} title={t().expired}>{t().expiredBody}</Notice>
     {:else if phase === 'ended' && info && info.status !== 'active'}
       {@const e = endedNotice(info)}
-      <Notice icon={e.icon} title={e.title}>{e.body}</Notice>
+      <Notice icon={e.icon} title={e.title}>
+        {e.body}
+        {#if info.last_view?.ip}
+          <span class="opened-from" title={info.last_view.user_agent}>{t().openedFrom(info.last_view.ip, browser(info.last_view.user_agent))}</span>
+        {/if}
+      </Notice>
     {:else if (phase === 'ready' || phase === 'opening') && info}
       <section class="gate card">
         <span class="badge"><LockKeyhole size={22} /></span>
@@ -363,6 +368,12 @@
 <style>
   main :global(.notice) {
     margin: 40px auto 0;
+  }
+  .opened-from {
+    display: block;
+    margin-top: 12px;
+    color: var(--text);
+    font-size: 13px;
   }
   .loading {
     display: grid;

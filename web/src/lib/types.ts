@@ -13,7 +13,7 @@ export interface AppConfig {
   max_file_size: number; // bytes, each
   max_files: number;
   max_attempts: number; // wrong passwords before a secret is destroyed; 0 = no limit
-  view_log: boolean; // the creator sees viewers' IP address and browser
+  view_log: boolean; // the creator sees viewers' IP address and browser, and a used-up link its last viewer's
   can_create: boolean; // from this network
 }
 
@@ -38,6 +38,7 @@ export interface SecretInfo {
   files: number;
   size: number;
   deleted_by?: 'creator' | 'recipient';
+  last_view?: ViewEntry; // once burned, unless the view log is off
   failed_attempts?: number; // creator only
   log?: ViewEntry[]; // creator only
 }
